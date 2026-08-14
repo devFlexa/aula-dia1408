@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula: Infraestrutura de Redes de Comunicação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .content-section {
+            scroll-margin-top: 5rem;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            background-color: #e2e8f0;
+        }
+        .quiz-option.selected {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+        }
+        .correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        .bg-senai-blue { background-color: #003B71; }
+        .text-senai-blue { color: #003B71; }
+        .border-senai-blue { border-color: #003B71; }
+        
+        .bg-senai-red { background-color: #E22E12; }
+        .hover\:bg-senai-red-dark:hover { background-color: #C1200D; }
+        .text-senai-red { color: #E22E12; }
+        .border-senai-red { border-color: #E22E12; }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Navigation -->
+<nav class="bg-senai-blue text-white shadow-lg fixed w-full z-10 top-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20">
+            <div class="flex items-center">
+                <img src="./senai-logo.png" alt="SENAI Logo" class="h-10 mr-4 bg-white p-1 rounded">
+                <span class="font-bold text-lg tracking-tight hidden sm:block border-l border-blue-400 pl-4 ml-2">EAD: Redes de Comunicação</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#teoria" class="hover:text-blue-200 px-3 py-2 rounded-md text-sm font-medium transition">Conteúdo Teórico</a>
+                <a href="#exercicios" class="bg-senai-red hover:bg-senai-red-dark px-4 py-2 rounded-md text-sm font-bold transition">Fazer Exercícios</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main class="max-w-5xl mx-auto pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <header class="bg-white rounded-xl shadow-md p-8 mb-8 border-t-4 border-senai-red">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Unidade 1: Infraestrutura de Redes de Comunicação</h1>
+        <p class="text-gray-600 text-lg">Bem-vindo(a) à nossa aula do SENAI-RS sobre os fundamentos físicos e normativos da infraestrutura de redes. Estude o material abaixo e depois teste seus conhecimentos nos exercícios.</p>
+    </header>
+
+    <!-- Theoretical Content -->
+    <div id="teoria" class="bg-white rounded-xl shadow-md p-8 mb-8">
+        <h2 class="text-2xl font-bold text-senai-blue border-b-2 border-gray-200 pb-2 mb-6"><i class="fas fa-book-open mr-2 text-senai-red"></i> Material de Estudo</h2>
+
+        <!-- 1.1 -->
+        <section class="content-section mb-8" id="sec-1-1">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1.1 Projeto físico de redes</h3>
+            <p class="mb-4 text-gray-700">O projeto físico é a base de qualquer rede confiável. Ele traduz as necessidades lógicas em componentes reais.</p>
+            <div class="ml-4 border-l-4 border-blue-200 pl-4">
+                <h4 class="font-medium text-gray-800 mb-1">1.1.1 Simbologias</h4>
+                <p class="text-sm text-gray-600 mb-3">Utilizam-se padrões (como os da Cisco ou diagramas Visio) para representar roteadores, switches, firewalls e tipos de conexões, garantindo que qualquer profissional entenda a topologia proposta.</p>
+                
+                <h4 class="font-medium text-gray-800 mb-1">1.1.2 Requisitos</h4>
+                <p class="text-sm text-gray-600">Envolve o levantamento de necessidades: largura de banda esperada, quantidade de pontos de rede, distância máxima dos cabos (ex: limite de 100m para par trançado), redundância e escalabilidade futura.</p>
+            </div>
+        </section>
+
+        <!-- 1.2 -->
+        <section class="content-section mb-8" id="sec-1-2">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1.2 Meios de rede wireless</h3>
+            <p class="mb-4 text-gray-700">As redes sem fio (WLANs) utilizam ondas de radiofrequência para transmitir dados, oferecendo mobilidade, conceito fundamental nos laboratórios de Indústria 4.0 do SENAI.</p>
+            <div class="ml-4 border-l-4 border-blue-200 pl-4">
+                <h4 class="font-medium text-gray-800 mb-1">1.2.1 Tipos e características</h4>
+                <p class="text-sm text-gray-600 mb-3">Operam principalmente nas bandas de 2.4 GHz (maior alcance, menor velocidade) e 5 GHz (menor alcance, maior velocidade). Os padrões IEEE 802.11 (Wi-Fi 4, 5, 6) definem as tecnologias de modulação e taxas de dados.</p>
+                
+                <h4 class="font-medium text-gray-800 mb-1">1.2.2 Interferências</h4>
+                <p class="text-sm text-gray-600">Sinais wireless sofrem atenuação por obstáculos físicos (paredes de concreto, metal) e interferência eletromagnética (micro-ondas, telefones sem fio, redes vizinhas no mesmo canal).</p>
+            </div>
+        </section>
+
+        <!-- 1.3 -->
+        <section class="content-section mb-8" id="sec-1-3">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1.3 Instalação</h3>
+            <p class="mb-4 text-gray-700">A correta instalação dos componentes físicos dita a qualidade do sinal e a vida útil da rede.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 ml-4">
+                <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                    <h4 class="font-medium text-blue-700 mb-1">1.3.1 Conectores e 1.3.2 Cabos</h4>
+                    <p class="text-sm text-gray-600">Cabos de par trançado (Cat5e, Cat6) utilizam conectores RJ-45. Fibras ópticas usam conectores como LC, SC ou ST, oferecendo imunidade a ruídos elétricos e maiores distâncias.</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                    <h4 class="font-medium text-blue-700 mb-1">1.3.3 Passivos de redes</h4>
+                    <p class="text-sm text-gray-600">Equipamentos que não necessitam de energia elétrica para alterar o sinal: Patch Panels (organizadores de cabos), Racks, calhas e tomadas (keystones).</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                    <h4 class="font-medium text-blue-700 mb-1">1.3.4 Ativos de redes</h4>
+                    <p class="text-sm text-gray-600">Equipamentos que processam ou amplificam o sinal: Switches (distribuição local), Roteadores (interligação de redes), Access Points (sinal sem fio).</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                    <h4 class="font-medium text-blue-700 mb-1">1.3.5 Acessórios</h4>
+                    <p class="text-sm text-gray-600">Guias de cabos, abraçadeiras (velcro recomendado), painéis de fechamento e no-breaks (UPS) para garantir a organização e proteção física.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.4 -->
+        <section class="content-section mb-8" id="sec-1-4">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1.4 Teste e manutenção de redes</h3>
+            <div class="ml-4 border-l-4 border-blue-200 pl-4">
+                <h4 class="font-medium text-gray-800 mb-1">1.4.1 Ferramentas de testes físicos</h4>
+                <p class="text-sm text-gray-600 mb-3">Multímetros, testadores de continuidade (cable testers), localizadores de falhas e certificadores de cabos (fluke).</p>
+                
+                <h4 class="font-medium text-gray-800 mb-1">1.4.2 Ferramentas de software</h4>
+                <p class="text-sm text-gray-600 mb-3">Sistemas NMS (Network Management System) como Zabbix, PRTG ou Nagios utilizam protocolos como SNMP para monitorar tráfego, uso de CPU e disponibilidade (ping).</p>
+                
+                <h4 class="font-medium text-gray-800 mb-1">1.4.3 Requisitos de certificação</h4>
+                <p class="text-sm text-gray-600">A certificação garante que o cabo instalado atende às normas de desempenho (ex: parâmetros de NEXT, FEXT, Atenuação). É obrigatória para garantias estendidas de fabricantes.</p>
+            </div>
+        </section>
+        <!-- 1.6 -->
+        <section class="content-section mb-4" id="sec-1-5">
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">1.5 Documentação técnica e 1.6 Normas</h3>
+            <div class="ml-4">
+                <p class="text-gray-700 mb-3"><strong>Documentação (1.5):</strong> Fundamental para futuras manutenções. Inclui:</p>
+                <ul class="list-disc ml-5 text-sm text-gray-600 mb-4">
+                    <li><strong>1.5.1 Relatório de testes:</strong> Resultados exportados dos certificadores de cabos provando a qualidade do link.</li>
+                    <li><strong>1.5.2 Relatório de implantação:</strong> Topologia atualizada (As-Built), identificação das portas (labels) e senhas padrão alteradas.</li>
+                </ul>
+                <p class="text-gray-700 mb-3"><strong>Normas de Cabeamento Estruturado (1.6):</strong></p>
+                <p class="text-sm text-gray-600">O cabeamento deve seguir normas internacionais para garantir interoperabilidade. As principais são a <strong>TIA/EIA-568</strong> (diretrizes de cabeamento de telecomunicações comerciais), ISO/IEC 11801 e, no Brasil, a <strong>NBR 14565</strong>. O cumprimento destas normas é enfatizado em todos os cursos técnicos de TI do SENAI.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="exercicios" class="bg-white rounded-xl shadow-md p-8">
+        <div class="flex justify-between items-center border-b-2 border-gray-200 pb-4 mb-6">
+            <h2 class="text-2xl font-bold text-senai-blue"><i class="fas fa-pencil-alt mr-2 text-senai-red"></i> Atividade Avaliativa</h2>
+            <span class="bg-blue-100 text-senai-blue text-xs font-bold px-2.5 py-0.5 rounded border border-blue-200">10 Questões SENAI</span>
+        </div>
+        
+        <p class="text-gray-600 mb-6">Responda às questões abaixo para testar seu conhecimento sobre o material lido. Ao final, clique em "Verificar Respostas".</p>
+
+        <form id="quiz-form">
+            <!-- Questions will be injected here by JavaScript -->
+            <div id="questions-container" class="space-y-8"></div>
+
+            <div class="mt-8 border-t border-gray-200 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <button type="button" id="btn-submit" class="w-full sm:w-auto bg-senai-red hover:bg-senai-red-dark text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200 flex items-center justify-center">
+                    <i class="fas fa-check-circle mr-2"></i> Verificar Respostas
+                </button>
+                <div id="result-display" class="hidden text-lg font-bold px-4 py-2 rounded-lg">
+                    <!-- Score appears here -->
+                </div>
+                <button type="button" id="btn-retry" class="hidden w-full sm:w-auto bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-lg shadow transition duration-200">
+                    <i class="fas fa-redo mr-2"></i> Refazer
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 SENAI-RS - Departamento Regional do Rio Grande do Sul.</p>
+        <p class="mt-1">Módulo de Infraestrutura de Redes - Educação a Distância.</p>
+    </footer>
+
+</main>
+
+<script>
+    // Quiz Data
+    const questions = [
+        {
+            id: 'q1',
+            text: "No contexto do projeto físico de redes (1.1), qual a importância da utilização de simbologias padronizadas?",
+            options: [
+                "Aumentar o custo do projeto, exigindo softwares caros.",
+                "Garantir que a topologia seja compreendida universalmente por profissionais da área.",
+                "Substituir a necessidade de relatórios de implantação.",
+                "Definir a cor dos cabos que serão utilizados na instalação física."
+            ],
+            correctIndex: 1
+        },
+        {
+            id: 'q2',
+            text: "Sobre os meios de rede wireless (1.2), uma das principais diferenças entre as frequências de 2.4 GHz e 5 GHz é que:",
+            options: [
+                "A frequência de 5 GHz possui maior alcance físico que a de 2.4 GHz.",
+                "A frequência de 2.4 GHz não sofre interferência de micro-ondas.",
+                "A frequência de 5 GHz geralmente oferece maior velocidade, mas com menor alcance em relação à de 2.4 GHz.",
+                "Ambas as frequências necessitam de visada direta (sem paredes) para funcionar."
+            ],
+            correctIndex: 2
+        },
+        {
+            id: 'q3',
+            text: "Na classificação de equipamentos de instalação (1.3), qual alternativa contém apenas equipamentos PASSIVOS de rede?",
+            options: [
+                "Switch, Roteador e Access Point.",
+                "Patch Panel, Rack e Keystone (Tomada de rede).",
+                "Patch Panel, Switch e Cabo UTP.",
+                "Servidor, Rack e Guia de Cabos."
+            ],
+            correctIndex: 1
+        },
+        {
+            id: 'q4',
+            text: "O conector padrão mais utilizado para terminação de cabos de rede metálicos (par trançado) é o:",
+            options: [
+                "BNC",
+                "RJ-11",
+                "RJ-45",
+                "Conector LC"
+            ],
+            correctIndex: 2
+        },
+        {
+            id: 'q5',
+            text: "Em relação aos ativos de rede, qual a função primária de um Roteador?",
+            options: [
+                "Interligar diferentes redes de computadores, encaminhando pacotes entre elas.",
+                "Organizar os cabos dentro de um Rack de telecomunicações.",
+                "Testar a continuidade física dos cabos instalados.",
+                "Fornecer energia elétrica ininterrupta (função de no-break) para a rede."
+            ],
+            correctIndex: 0
+        },
+        {
+            id: 'q6',
+            text: "Para o teste e manutenção de redes (1.4), softwares como Zabbix e PRTG são classificados como:",
+            options: [
+                "Certificadores físicos de cabo (Hardware).",
+                "Ferramentas de software para monitoramento de redes (NMS).",
+                "Sistemas operacionais de roteadores.",
+                "Antivírus de rede sem fio."
+            ],
+            correctIndex: 1
+        },
+        {
+            id: 'q7',
+            text: "O que a certificação de uma rede de cabeamento estruturado (1.4.3) garante?",
+            options: [
+                "Que a rede nunca sofrerá ataques de hackers.",
+                "Que o software de monitoramento foi instalado corretamente.",
+                "Que o link físico instalado atende rigorosamente aos parâmetros de desempenho das normas vigentes.",
+                "Que a rede wireless está configurada com a senha correta."
+            ],
+            correctIndex: 2
+        },
+        {
+            id: 'q8',
+            text: "Dentro da documentação técnica (1.5), o 'Relatório de Implantação' ou documento 'As-Built' serve para:",
+            options: [
+                "Apresentar um orçamento estimativo antes da obra começar.",
+                "Registrar exatamente como a rede foi instalada e configurada na realidade, facilitando manutenções futuras.",
+                "Garantir a certificação ISO 9001 da empresa instaladora.",
+                "Listar os defeitos de fabricação dos equipamentos."
+            ],
+            correctIndex: 1
+        },
+        {
+            id: 'q9',
+            text: "Qual das normas abaixo é amplamente reconhecida internacionalmente para diretrizes de cabeamento de telecomunicações comerciais (1.6)?",
+            options: [
+                "IEEE 802.11",
+                "TIA/EIA-568",
+                "Norma Regulamentadora 10 (NR-10)",
+                "IPv6"
+            ],
+            correctIndex: 1
+        },
+        {
+            id: 'q10',
+            text: "Um técnico identificou que o sinal do Wi-Fi está caindo constantemente quando alguém usa o micro-ondas na copa da empresa. Esse é um exemplo clássico de:",
+            options: [
+                "Falha no Patch Panel (Passivo de rede).",
+                "Interferência eletromagnética em meios de rede wireless (1.2.2).",
+                "Falta de certificação do cabo metálico.",
+                "Erro de simbologia no projeto lógico."
+            ],
+            correctIndex: 1
+        }
+    ];
+
+    const container = document.getElementById('questions-container');
+    const submitBtn = document.getElementById('btn-submit');
+    const retryBtn = document.getElementById('btn-retry');
+    const resultDisplay = document.getElementById('result-display');
+    
+    let userAnswers = new Array(questions.length).fill(null);
+    let quizSubmitted = false;
+
+        // Render Questions
+        function renderQuiz() {
+        container.innerHTML = '';
+        questions.forEach((q, qIndex) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'bg-gray-50 rounded-lg p-5 border border-gray-200';
+            qDiv.innerHTML = `
+                <h4 class="font-semibold text-gray-800 mb-4">
+                    <span class="inline-flex items-center justify-center w-6 h-6 mr-2 text-sm font-bold text-white bg-senai-blue rounded-full">${qIndex + 1}</span>
+                    ${q.text}
+                </h4>
+                <div class="space-y-2 pl-8" id="options-${qIndex}">
+                    ${q.options.map((opt, oIndex) => `
+                        <label class="quiz-option flex items-start p-3 border border-gray-300 rounded-md cursor-pointer bg-white hover:bg-gray-100">
+                            <input type="radio" name="${q.id}" value="${oIndex}" class="mt-1 mr-3 text-senai-blue focus:ring-senai-blue h-4 w-4" ${quizSubmitted ? 'disabled' : ''}>
+                            <span class="text-sm text-gray-700">${opt}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div id="feedback-${qIndex}" class="hidden mt-3 pl-8 text-sm font-medium"></div>
+            `;
+            container.appendChild(qDiv);
+
+            // Add event listeners to update UI on selection
+            if(!quizSubmitted) {
+                const inputs = qDiv.querySelectorAll(`input[name="${q.id}"]`);
+                const labels = qDiv.querySelectorAll('.quiz-option');
+                
+                inputs.forEach((input, index) => {
+                    input.addEventListener('change', () => {
+                        userAnswers[qIndex] = parseInt(input.value);
+                        // Reset all labels in this group
+                        labels.forEach(l => l.classList.remove('selected'));
+                        // Highlight selected
+                        if(input.checked) {
+                            input.closest('label').classList.add('selected');
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    // Evaluate Quiz
+    function evaluateQuiz() {
+        // Check if all questions are answered
+        if (userAnswers.includes(null)) {
+            alert("Por favor, responda todas as questões antes de verificar.");
+            return;
+        }
+
+        quizSubmitted = true;
+        let score = 0;
+
+        questions.forEach((q, qIndex) => {
+            const selectedOpt = userAnswers[qIndex];
+            const isCorrect = selectedOpt === q.correctIndex;
+            
+            const labels = document.querySelectorAll(`#options-${qIndex} .quiz-option`);
+            const feedbackDiv = document.getElementById(`feedback-${qIndex}`);
+            const inputs = document.querySelectorAll(`input[name="${q.id}"]`);
+
+            // Disable inputs
+            inputs.forEach(input => input.disabled = true);
+
+            // Highlight Correct and Incorrect
+            labels.forEach((label, oIndex) => {
+                label.classList.remove('selected');
+                if (oIndex === q.correctIndex) {
+                    label.classList.add('correct');
+                } else if (oIndex === selectedOpt && !isCorrect) {
+                    label.classList.add('incorrect');
+                }
+            });
+
+            // Show feedback
+            feedbackDiv.classList.remove('hidden');
+            if (isCorrect) {
+                score++;
+                feedbackDiv.innerHTML = '<i class="fas fa-check text-green-500 mr-1"></i> <span class="text-green-700">Resposta Correta!</span>';
+            } else {
+                feedbackDiv.innerHTML = '<i class="fas fa-times text-red-500 mr-1"></i> <span class="text-red-700">Resposta Incorreta.</span>';
+            }
+        });
+
+        // Show Results
+        submitBtn.classList.add('hidden');
+        retryBtn.classList.remove('hidden');
+        resultDisplay.classList.remove('hidden');
+        
+        const percentage = (score / questions.length) * 100;
+        let resultColor = 'bg-red-100 text-red-800';
+        if (percentage >= 70) resultColor = 'bg-green-100 text-green-800';
+        else if (percentage >= 50) resultColor = 'bg-yellow-100 text-yellow-800';
+
+        resultDisplay.className = `text-lg font-bold px-4 py-2 rounded-lg ${resultColor}`;
+        resultDisplay.innerHTML = `Sua nota: ${score} de ${questions.length} (${percentage}%)`;
+        
+        // Scroll to results
+        resultDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Reset Quiz
+    function resetQuiz() {
+        quizSubmitted = false;
+        userAnswers = new Array(questions.length).fill(null);
+        
+        submitBtn.classList.remove('hidden');
+        retryBtn.classList.add('hidden');
+        resultDisplay.classList.add('hidden');
+        
+        renderQuiz();
+        document.getElementById('exercicios').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize
+    submitBtn.addEventListener('click', evaluateQuiz);
+    retryBtn.addEventListener('click', resetQuiz);
+    
+    // Initial Render
+    renderQuiz();
+
+</script>
+</body>
+</html>

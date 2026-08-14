@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula EAD - SENAI RS: Inovação e Pensamento Sistêmico</title>
+    
+    <style>
+        :root {
+            /* SENAI Colors */
+            --senai-blue: #00428E;
+            --senai-red: #E31837;
+            --senai-orange: #F37021;
+            --bg-color: #F4F6F9;
+            --text-main: #333333;
+            --text-muted: #555555;
+            --card-bg: #FFFFFF;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 5px solid var(--senai-blue);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo-img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        .ead-badge {
+            background-color: var(--senai-red);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--senai-blue);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--senai-blue);
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #EEE;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--senai-red);
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 20px;
+            background-color: var(--senai-red);
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        ul {
+            margin-bottom: 20px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .info-box {
+            background-color: #EBF3FA;
+            border-left: 4px solid var(--senai-blue);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+
+        .quiz-section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--senai-orange);
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #FAFAFA;
+            border-radius: 8px;
+            border: 1px solid #EEEEEE;
+        }
+
+        .question-title {
+            font-weight: 600;
+            color: var(--senai-blue);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .options label {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background-color: #FFFFFF;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .options label:hover {
+            border-color: var(--senai-blue);
+            background-color: #F8F9FA;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .btn-submit {
+            background-color: var(--senai-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #002c61;
+        }
+
+        #feedback-area {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: var(--success) !important;
+            color: #155724 !important;
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: var(--danger) !important;
+            color: #721c24 !important;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .content-card, .quiz-section {
+                padding: 20px;
+            }
+            h1 { font-size: 1.8rem; }
+            .header-content { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="./senai-logo.png" alt="Logo SENAI RS" class="logo-img">
+        <span class="ead-badge">Plataforma EAD</span>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-card">
+        <h1>Inovação e Pensamento Sistêmico</h1>
+        <p>Bem-vindo(a) à nossa trilha de aprendizagem. Neste módulo, exploraremos como a inovação impulsiona o desenvolvimento tecnológico industrial e como o pensamento sistêmico nos ajuda a compreender a complexidade das organizações modernas.</p>
+
+        <h2>4. Inovação</h2>
+
+        <h3>4.1 Definição</h3>
+        <p>No contexto industrial e de negócios, inovação não significa apenas "inventar algo novo". A <strong>inovação</strong> é a implementação de um produto (bem ou serviço), processo ou método organizacional novo ou significativamente melhorado, que é introduzido no mercado e agrega valor real à sociedade ou à empresa. A inovação transforma ideias em resultados práticos.</p>
+
+        <h3>4.2 Inovação x Melhoria</h3>
+        <div class="info-box">
+            <p><strong>Melhoria Contínua:</strong> Tem foco na otimização de processos que já existem. Exemplos incluem reduzir o tempo de uma linha de montagem ou diminuir o desperdício de material. É incremental e apresenta baixo risco.</p>
+            <p><strong>Inovação:</strong> Pode romper com o modelo existente. Frequentemente altera a forma como o valor é entregue ao cliente, criando novos mercados ou tornando tecnologias anteriores obsoletas.</p>
+        </div>
+
+        <h3>4.3 Visão Inovadora</h3>
+        <p>A visão inovadora é a capacidade de questionar o <em>status quo</em> (a maneira atual de fazer as coisas). Nas empresas do SENAI e na indústria em geral, ter essa visão significa cultivar uma cultura onde a criatividade é estimulada, a colaboração multidisciplinar é constante e os "erros construtivos" (falhas durante a tentativa de criar algo novo) são vistos como parte do aprendizado.</p>
+
+        <h3>4.4 Anterioridade</h3>
+        <p>Este é um conceito fundamental quando falamos de invenções tecnológicas. A <strong>anterioridade</strong> compreende tudo aquilo que já se tornou acessível ao público, no Brasil ou no exterior, por descrição escrita ou oral, por uso ou qualquer outro meio, antes da data de depósito de um pedido de patente.</p>
+        <p>Se uma ideia for divulgada publicamente em um artigo científico, feira ou site antes de ser patenteada, ela perde o requisito de novidade, sendo invalidada pela sua anterioridade.</p>
+
+        <h3>4.5 Propriedade Intelectual</h3>
+        <p>A Propriedade Intelectual (PI) é o sistema jurídico que garante aos inventores ou responsáveis legais o direito de obter recompensa pelas suas criações. Ela é vital para a indústria pois protege os pesados investimentos em Pesquisa e Desenvolvimento (P&D). Divide-se em:</p>
+        <ul>
+            <li><strong>Propriedade Industrial:</strong> Protege invenções industriais (Patentes), design visual de objetos (Desenho Industrial) e identidade de mercado (Marcas).</li>
+            <li><strong>Direitos Autorais:</strong> Protege obras artísticas, científicas, literárias e, no Brasil, os códigos de softwares.</li>
+        </ul>
+
+        <h2>5. Pensamento Sistêmico</h2>
+
+        <h3>5.1 Princípios e características</h3>
+        <p>O <strong>Pensamento Sistêmico</strong> é uma abordagem que analisa como as partes de um todo interagem entre si, em oposição ao pensamento reducionista (que analisa as partes de forma isolada). Na indústria, isso significa que um técnico não deve olhar apenas para o motor de uma máquina, mas entender como esse motor afeta a produção geral, o consumo de energia da fábrica e a qualidade do produto final.</p>
+
+        <h3>5.2 Teoria Geral dos Sistemas</h3>
+        <p>Criada pelo biólogo Ludwig von Bertalanffy, esta teoria defende que sistemas diferentes (seja uma célula viva, um ecossistema ou uma fábrica) possuem princípios comuns. A premissa básica é de que <em>"o todo é maior do que a simples soma de suas partes"</em>, devido à sinergia e às interações dinâmicas que ocorrem entre essas partes.</p>
+
+        <h3>5.3 Dinâmica dos Sistemas</h3>
+        <p>Esta área estuda o comportamento de sistemas complexos ao longo do tempo. Na gestão industrial, focamos muito em três elementos:</p>
+        <ul>
+            <li><strong>Ciclos de feedback:</strong> Como a consequência de uma ação retorna para o sistema, acelerando-o ou freando-o.</li>
+            <li><strong>Atrasos (Delays):</strong> O tempo entre uma ação e o seu impacto real ser sentido.</li>
+            <li><strong>Não linearidade:</strong> Onde causas pequenas podem gerar efeitos gigantescos (efeito borboleta).</li>
+        </ul>
+
+        <h3>5.4 Organizações como Sistemas Abertos</h3>
+        <div class="info-box">
+            <p>Empresas não vivem em bolhas. Elas são <strong>sistemas abertos</strong>, o que significa que trocam constantemente matéria, energia e informação com o ambiente. Uma indústria importa entradas (matéria-prima, mão-de-obra, tecnologia), realiza a transformação (processo produtivo) e exporta saídas (produtos, serviços, resíduos industriais) de volta para o ambiente.</p>
+        </div>
+
+        <h3>5.5 Relações com o mercado</h3>
+        <p>Pelo fato de serem sistemas abertos, as organizações dependem inteiramente de suas relações com o mercado (fornecedores de um lado, e clientes/sociedade do outro). O pensamento sistêmico ajuda a prever que uma greve nos transportes (ambiente externo) ou uma nova lei ambiental afetará a disponibilidade de matéria-prima e, consequentemente, o prazo de entrega ao cliente final.</p>
+    </div>
+
+    <div class="quiz-section">
+        <h2>Exercícios de Fixação</h2>
+        <p style="text-align: center; margin-bottom: 30px;">Teste seus conhecimentos respondendo as 10 questões abaixo. Ao final, clique em "Verificar Respostas".</p>
+
+        <form id="quizForm">
+            <!-- Questão 1 -->
+            <div class="question-block" data-q="1">
+                <div class="question-title">1. (Referente a 4.1) No contexto do SENAI e da indústria, como podemos definir "Inovação"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A) Apenas a geração de ideias criativas, mesmo que nunca sejam implementadas.</label>
+                    <label><input type="radio" name="q1" value="B"> B) A implementação de algo novo ou melhorado que agrega valor prático e de mercado.</label>
+                    <label><input type="radio" name="q1" value="C"> C) A manutenção de equipamentos para que continuem funcionando como antes.</label>
+                    <label><input type="radio" name="q1" value="D"> D) A cópia exata de um produto concorrente sem nenhuma modificação.</label>
+                </div>
+            </div>
+
+            <!-- Questão 2 -->
+            <div class="question-block" data-q="2">
+                <div class="question-title">2. (Referente a 4.2) Qual a principal diferença entre Inovação e Melhoria Contínua?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A) A melhoria é sempre tecnológica, e a inovação foca apenas na gestão de pessoas.</label>
+                    <label><input type="radio" name="q2" value="B"> B) Não há diferença, ambas representam exatamente o mesmo conceito.</label>
+                    <label><input type="radio" name="q2" value="C"> C) Melhoria otimiza o que já existe (incremental); Inovação pode criar algo totalmente novo, alterando mercados.</label>
+                    <label><input type="radio" name="q2" value="D"> D) Inovação gera baixo risco, enquanto a melhoria contínua é altamente disruptiva e arriscada.</label>
+                </div>
+            </div>
+
+            <!-- Questão 3 -->
+            <div class="question-block" data-q="3">
+                <div class="question-title">3. (Referente a 4.3) O que é necessário para estabelecer uma "Visão Inovadora" dentro de uma organização?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A) Cultura de punição severa para qualquer erro cometido em projetos novos.</label>
+                    <label><input type="radio" name="q3" value="B"> B) Capacidade de questionar o status quo, incentivando a criatividade e tolerando falhas construtivas.</label>
+                    <label><input type="radio" name="q3" value="C"> C) Trabalhar estritamente com métodos desenvolvidos na década passada.</label>
+                    <label><input type="radio" name="q3" value="D"> D) Isolamento dos departamentos para evitar troca de informações e vazamentos.</label>
+                </div>
+            </div>
+
+            <!-- Questão 4 -->
+            <div class="question-block" data-q="4">
+                <div class="question-title">4. (Referente a 4.4) Se um pesquisador publica um artigo detalhando sua nova invenção antes de pedir a patente, ele esbarra no conceito de:</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A) Anterioridade, o que invalida a novidade e pode impedir o registro da patente.</label>
+                    <label><input type="radio" name="q4" value="B"> B) Sigilo Industrial, que acelera o processo no INPI.</label>
+                    <label><input type="radio" name="q4" value="C"> C) Melhoria Contínua, pois a comunidade científica ajudará a aprimorar a invenção.</label>
+                    <label><input type="radio" name="q4" value="D"> D) Feedback de Sistema, garantindo que o mercado já queira o produto.</label>
+                </div>
+            </div>
+
+            <!-- Questão 5 -->
+            <div class="question-block" data-q="5">
+                <div class="question-title">5. (Referente a 4.5) O registro de uma marca comercial e o depósito de uma patente industrial fazem parte da proteção jurídica conhecida como:</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A) Domínio Público.</label>
+                    <label><input type="radio" name="q5" value="B"> B) Direitos Humanos Empresariais.</label>
+                    <label><input type="radio" name="q5" value="C"> C) Teoria Geral dos Sistemas.</label>
+                    <label><input type="radio" name="q5" value="D"> D) Propriedade Intelectual.</label>
+                </div>
+            </div>
+
+            <!-- Questão 6 -->
+            <div class="question-block" data-q="6">
+                <div class="question-title">6. (Referente a 5.1) O Pensamento Sistêmico foca principalmente em:</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A"> A) Analisar cada peça de uma máquina de forma totalmente isolada.</label>
+                    <label><input type="radio" name="q6" value="B"> B) Compreender os fenômenos na sua totalidade, analisando as interações entre as partes.</label>
+                    <label><input type="radio" name="q6" value="C"> C) Reduzir o estudo industrial apenas ao setor financeiro.</label>
+                    <label><input type="radio" name="q6" value="D"> D) Ignorar o que acontece fora da empresa.</label>
+                </div>
+            </div>
+
+            <!-- Questão 7 -->
+            <div class="question-block" data-q="7">
+                <div class="question-title">7. (Referente a 5.2) A Teoria Geral dos Sistemas de Bertalanffy baseia-se na premissa fundamental de que:</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A"> A) O todo é exatamente igual à soma matemática das suas partes.</label>
+                    <label><input type="radio" name="q7" value="B"> B) Sistemas industriais são incapazes de gerar sinergia.</label>
+                    <label><input type="radio" name="q7" value="C"> C) O todo é maior do que a simples soma de suas partes.</label>
+                    <label><input type="radio" name="q7" value="D"> D) A biologia não tem nenhuma relação teórica com os processos industriais.</label>
+                </div>
+            </div>
+
+            <!-- Questão 8 -->
+            <div class="question-block" data-q="8">
+                <div class="question-title">8. (Referente a 5.3) Na dinâmica dos sistemas, o que é um ciclo de feedback (retroalimentação)?</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A"> A) O momento em que a máquina é desligada para limpeza.</label>
+                    <label><input type="radio" name="q8" value="B"> B) Uma reunião anual da diretoria para discutir salários.</label>
+                    <label><input type="radio" name="q8" value="C"> C) O processo em que a consequência de uma ação retorna para influenciar a próxima ação do sistema.</label>
+                    <label><input type="radio" name="q8" value="D"> D) O tempo exato que uma peça leva para chegar do estoque até a linha de produção.</label>
+                </div>
+            </div>
+
+            <!-- Questão 9 -->
+            <div class="question-block" data-q="9">
+                <div class="question-title">9. (Referente a 5.4) Por que dizemos que empresas e indústrias são "Sistemas Abertos"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A"> A) Porque possuem horários flexíveis de funcionamento para seus funcionários.</label>
+                    <label><input type="radio" name="q9" value="B"> B) Porque interagem constantemente com o ambiente externo, processando entradas e gerando saídas.</label>
+                    <label><input type="radio" name="q9" value="C"> C) Porque seus dados financeiros devem ser de conhecimento de toda a população.</label>
+                    <label><input type="radio" name="q9" value="D"> D) Porque não possuem proteção de Propriedade Intelectual.</label>
+                </div>
+            </div>
+
+            <!-- Questão 10 -->
+            <div class="question-block" data-q="10">
+                <div class="question-title">10. (Referente a 5.5) Em relação às "relações com o mercado", o pensador sistêmico entende que:</div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> A) A empresa atua isolada e as crises econômicas mundiais não afetam a linha de produção.</label>
+                    <label><input type="radio" name="q10" value="B"> B) Mudanças externas (governo, fornecedores, tendências) afetam toda a cadeia produtiva da organização.</label>
+                    <label><input type="radio" name="q10" value="C"> C) O cliente é a única parte importante do sistema, podendo os fornecedores serem ignorados.</label>
+                    <label><input type="radio" name="q10" value="D"> D) Concorrentes não fazem parte do ecossistema de mercado da empresa.</label>
+                </div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="avaliarQuiz()">Verificar Minhas Respostas</button>
+            <div id="feedback-area"></div>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2026 - SENAI RS - Formação EAD<br>Este é um ambiente simulado de avaliação e aprendizagem interativa.</p>
+</footer>
+
+<script>
+    // Respostas corretas mapeadas para o gabarito
+    const gabarito = {
+        q1: 'B', q2: 'C', q3: 'B', q4: 'A', q5: 'D', 
+        q6: 'B', q7: 'C', q8: 'C', q9: 'B', q10: 'B'
+    };
+
+    function avaliarQuiz() {
+        let acertos = 0;
+        let total = Object.keys(gabarito).length;
+        let form = document.getElementById('quizForm');
+        let todasRespondidas = true;
+
+        // Limpar formatações anteriores
+        let allLabels = document.querySelectorAll('.options label');
+        allLabels.forEach(label => {
+            label.classList.remove('correct-answer');
+            label.classList.remove('wrong-answer');
+        });
+
+        // Verificar cada questão
+        for (let key in gabarito) {
+            let selected = form.querySelector(`input[name="${key}"]:checked`);
+            let block = form.querySelector(`.question-block[data-q="${key.replace('q','')}"]`);
+            let correctInput = form.querySelector(`input[name="${key}"][value="${gabarito[key]}"]`);
+            
+            if (!selected) {
+                todasRespondidas = false;
+                // Destacar a resposta certa para quem não respondeu
+                if(correctInput) correctInput.parentElement.classList.add('correct-answer');
+                continue;
+            }
+
+            if (selected.value === gabarito[key]) {
+                acertos++;
+                selected.parentElement.classList.add('correct-answer');
+            } else {
+                selected.parentElement.classList.add('wrong-answer');
+                // Mostrar a correta também
+                if(correctInput) correctInput.parentElement.classList.add('correct-answer');
+            }
+        }
+
+        // Mostrar o feedback
+        let feedbackArea = document.getElementById('feedback-area');
+        feedbackArea.style.display = 'block';
+
+        if (!todasRespondidas) {
+            feedbackArea.className = 'feedback-warning';
+            feedbackArea.innerHTML = `Você acertou <strong>${acertos}</strong> de ${total}.<br><span style="font-size: 1rem; font-weight: normal;">Mas atenção: você deixou questões em branco! Verifique as respostas corretas destacadas em verde acima.</span>`;
+        } else {
+            let porcentagem = (acertos / total) * 100;
+            if (porcentagem >= 70) {
+                feedbackArea.className = 'feedback-success';
+                feedbackArea.innerHTML = `Parabéns! Você concluiu com excelência.<br>Nota: ${acertos} de ${total} (${porcentagem}%).`;
+            } else {
+                feedbackArea.className = 'feedback-warning';
+                feedbackArea.innerHTML = `Você precisa revisar o conteúdo.<br>Nota: ${acertos} de ${total} (${porcentagem}%).<br><span style="font-size: 1rem; font-weight: normal;">Estude as questões em que errou (em vermelho) baseando-se nas respostas corretas (em verde).</span>`;
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

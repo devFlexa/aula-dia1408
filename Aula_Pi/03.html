@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula: Segurança em Redes de Comunicação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --senai-blue: #004690; /* Azul principal do SENAI */
+            --senai-blue-light: #2068b5;
+            --senai-blue-dark: #003063;
+            --senai-orange: #f05a28; /* Laranja principal do SENAI */
+            --senai-orange-hover: #d94a1d;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .quiz-option { cursor: pointer; transition: all 0.2s; }
+        .quiz-option:hover { background-color: #f1f5f9; border-color: #cbd5e1; }
+        .quiz-option.selected { background-color: #eff6ff; border-color: var(--senai-blue); }
+        .quiz-option.correct { background-color: #dcfce7; border-color: #22c55e; }
+        .quiz-option.incorrect { background-color: #fee2e2; border-color: #ef4444; }
+        
+        /* Custom classes using CSS variables */
+        .bg-senai-blue { background-color: var(--senai-blue); }
+        .bg-senai-blue-dark { background-color: var(--senai-blue-dark); }
+        .text-senai-blue { color: var(--senai-blue); }
+        .border-senai-blue { border-color: var(--senai-blue); }
+        .bg-senai-orange { background-color: var(--senai-orange); }
+        .text-senai-orange { color: var(--senai-orange); }
+        .hover-bg-senai-orange:hover { background-color: var(--senai-orange-hover); }
+        
+        /* Improved Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--senai-blue-light); }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <header class="bg-senai-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-2 rounded shadow-sm">
+                    <img src="./senai-logo.png" alt="SENAI Logo" class="h-8 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-tight">Segurança em Redes de Comunicação</h1>
+                    <p class="text-xs md:text-sm text-blue-100 opacity-90">Educação Profissional - Ambiente de Aprendizagem Interativo</p>
+                </div>
+            </div>
+            <div class="hidden md:flex flex-col items-end">
+                <span class="text-xs font-semibold text-blue-100 mb-1">Seu Progresso</span>
+                <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-bold shadow-inner">
+                    <span id="progress-text">0%</span>
+                </span>
+            </div>
+        </div>
+        
+        <!-- Navegação de abas -->
+        <div class="bg-senai-blue-dark overflow-x-auto shadow-inner">
+            <div class="container mx-auto px-4 flex space-x-1 min-w-max">
+                <button class="tab-btn px-5 py-3 text-sm font-semibold transition-colors focus:outline-none bg-white text-senai-blue border-t-2 border-senai-orange rounded-t-md mt-1" data-target="mecanismos">3.1 Mecanismos</button>
+                <button class="tab-btn px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none border-t-2 border-transparent text-blue-100 mt-1" data-target="vpn">3.2 VPN</button>
+                <button class="tab-btn px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none border-t-2 border-transparent text-blue-100 mt-1" data-target="normas">3.3 Normas</button>
+                <button class="tab-btn px-5 py-3 text-sm font-semibold transition-colors hover:bg-white/10 focus:outline-none border-t-2 border-transparent text-blue-100 mt-1" data-target="politicas">3.4 Políticas</button>
+                <button class="tab-btn px-5 py-3 text-sm font-bold transition-colors hover:bg-white/10 focus:outline-none border-t-2 border-transparent text-senai-orange mt-1" data-target="exercicios">💡 Avaliação</button>
+            </div>
+        </div>
+        <div class="h-1.5 bg-gray-200 w-full">
+            <div id="progress-bar" class="h-1.5 bg-senai-orange w-0 transition-all duration-500 ease-out"></div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 mt-8 max-w-4xl">
+
+        <section id="mecanismos" class="tab-content active bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center">
+                <span class="bg-senai-blue text-white w-8 h-8 rounded flex items-center justify-center mr-3 text-sm">3.1</span>
+                Mecanismos de Segurança: Configuração
+            </h2>
+            <p class="mb-8 text-gray-700 leading-relaxed text-lg border-l-4 border-senai-orange pl-4 bg-slate-50 py-3 pr-3 rounded-r">A segurança de redes modernas exige uma abordagem em camadas (defesa em profundidade). Cada mecanismo atua como uma barreira específica contra diferentes tipos de ameaças cibernéticas.</p>
+
+            <div class="space-y-8">
+                <!-- Firewall/Proxy -->
+                <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="text-xl font-bold text-senai-blue mb-4 flex items-center">
+                        <div class="bg-blue-100 p-2 rounded-lg mr-3 text-senai-blue">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                        3.1.1 Firewall e Proxy
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Firewall</h4>
+                            <p class="text-sm text-gray-600 mt-2">É a primeira linha de defesa. Atua monitorando e controlando o tráfego de rede de entrada e saída com base em regras de segurança predefinidas. Estabelece uma barreira entre redes internas confiáveis e redes externas não confiáveis (como a Internet).</p>
+                            <ul class="list-disc pl-5 mt-2 text-sm text-gray-600">
+                                <li><strong>Configuração:</strong> Envolve a criação de ACLs (Access Control Lists), definição de políticas padrão (Permitir tudo/Bloquear tudo) e tradução de endereços (NAT/PAT).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Proxy</h4>
+                            <p class="text-sm text-gray-600 mt-2">Atua como um intermediário entre os usuários e a Internet. Ele mascara o endereço IP interno e pode realizar cache de conteúdo para acelerar o acesso, além de filtrar URLs indesejadas.</p>
+                            <ul class="list-disc pl-5 mt-2 text-sm text-gray-600">
+                                <li><strong>Configuração:</strong> Definição de listas de negação/permissão (blocklists/allowlists), integração com Active Directory para controle por usuário e limites de banda.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IDS/IPS -->
+                <div class="bg-red-50/50 p-6 rounded-xl border border-red-100 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center">
+                        <div class="bg-red-100 p-2 rounded-lg mr-3 text-red-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        3.1.2 IDS e IPS
+                    </h3>
+                    <p class="mb-3 text-gray-700 text-sm">Enquanto o Firewall trabalha com portas e IPs, os sistemas de detecção e prevenção analisam o conteúdo dos pacotes em busca de assinaturas de ataques maliciosos.</p>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded shadow-sm">
+                            <h4 class="font-bold text-gray-800 text-sm">IDS (Intrusion Detection System)</h4>
+                            <p class="text-xs text-gray-600 mt-1">Sistema <strong>passivo</strong>. Analisa o tráfego e gera alertas ao detectar anomalias ou assinaturas conhecidas de ataques. Não bloqueia o tráfego ativamente.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border-l-4 border-red-500">
+                            <h4 class="font-bold text-gray-800 text-sm">IPS (Intrusion Prevention System)</h4>
+                            <p class="text-xs text-gray-600 mt-1">Sistema <strong>ativo</strong>. Além de detectar, atua em tempo real derrubando a conexão maliciosa ou descartando pacotes ofensivos antes que atinjam o alvo.</p>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-xs text-gray-500 italic"><strong>Configuração:</strong> Requer atualização constante de banco de dados de assinaturas (signatures) e ajuste fino (tuning) para evitar falsos positivos que podem bloquear tráfego legítimo.</p>
+                </div>
+
+                <!-- Appliance -->
+                <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center">
+                        <div class="bg-slate-200 p-2 rounded-lg mr-3 text-slate-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                        </div>
+                        3.1.3 Appliance de Segurança (UTM / NGFW)
+                    </h3>
+                    <p class="text-gray-700 text-sm mb-2">Um appliance de segurança é um equipamento físico ou virtual dedicado (Hardware + Software) otimizado para tarefas de segurança.</p>
+                    <p class="text-gray-700 text-sm">Atualmente, os mais comuns são os <strong>NGFW (Next-Generation Firewalls)</strong> ou <strong>UTM (Unified Threat Management)</strong>. Eles consolidam Firewall, IPS, VPN, Antivírus de rede, Filtro Web e Controle de Aplicações em uma única caixa.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-600">
+                        <li><strong>Vantagem:</strong> Facilidade de gerenciamento centralizado.</li>
+                        <li><strong>Desvantagem:</strong> Ponto único de falha se não configurado em Alta Disponibilidade (HA).</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-10 flex justify-end">
+                <button class="next-btn bg-senai-orange text-white font-semibold px-8 py-3 rounded-lg shadow-md hover-bg-senai-orange transition-all flex items-center gap-2" data-next="vpn">
+                    Próximo Tópico 
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="vpn" class="tab-content bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center">
+                 <span class="bg-senai-blue text-white w-8 h-8 rounded flex items-center justify-center mr-3 text-sm">3.2</span>
+                Virtual Private Network (VPN)
+            </h2>
+            <p class="mb-6 text-gray-700 leading-relaxed">Uma VPN cria um túnel seguro e criptografado através de uma rede pública (como a Internet), garantindo confidencialidade, integridade e autenticidade dos dados transmitidos.</p>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-indigo-50/30 p-5 rounded-xl border border-indigo-100">
+                    <h3 class="text-lg font-bold text-indigo-900 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        3.2.1 Tipos de VPN
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="bg-white p-4 rounded-lg shadow-sm border border-indigo-50">
+                            <strong class="text-indigo-800 block mb-1">Site-to-Site (LAN-to-LAN)</strong>
+                            <span class="text-sm text-gray-600">Conecta duas ou mais redes inteiras. Ex: Conectar a matriz de uma empresa às suas filiais. Transparente para o usuário final, configurada em roteadores ou firewalls.</span>
+                        </li>
+                        <li class="bg-white p-4 rounded-lg shadow-sm border border-indigo-50">
+                            <strong class="text-indigo-800 block mb-1">Client-to-Site (Remote Access)</strong>
+                            <span class="text-sm text-gray-600">Conecta um dispositivo individual (home office) à rede corporativa. Requer um software cliente no PC/Smartphone do usuário.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-teal-50/30 p-5 rounded-xl border border-teal-100">
+                    <h3 class="text-lg font-bold text-teal-900 mb-4 flex items-center gap-2">
+                         <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        3.2.2 Protocolos Comuns
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="bg-white border border-teal-100 p-3 rounded-lg shadow-sm">
+                            <strong class="text-teal-700">IPsec (Internet Protocol Security)</strong>
+                            <p class="text-xs text-gray-600 mt-1">Muito usado em Site-to-Site. Robusto, atua na camada de rede. Configuração complexa (IKE Fase 1 e 2, ISAKMP).</p>
+                        </li>
+                        <li class="bg-white border border-teal-100 p-3 rounded-lg shadow-sm">
+                            <strong class="text-teal-700">OpenVPN / SSL/TLS</strong>
+                            <p class="text-xs text-gray-600 mt-1">Muito usado em Client-to-Site. Usa as portas do HTTPS (443), facilitando a passagem por firewalls que bloqueiam IPsec.</p>
+                        </li>
+                        <li class="bg-white border border-teal-100 p-3 rounded-lg shadow-sm">
+                            <strong class="text-teal-700">WireGuard</strong>
+                            <p class="text-xs text-gray-600 mt-1">Protocolo moderno, código leve, muito rápido e que vem ganhando enorme adoção no mercado.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-orange-50 p-5 rounded-xl border border-orange-200">
+                <h4 class="font-bold text-orange-800 text-sm mb-3 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-senai-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    Elementos Críticos na Configuração de VPN:
+                </h4>
+                <div class="flex flex-wrap gap-2 text-sm font-medium">
+                    <span class="bg-white px-3 py-1.5 rounded-md border border-orange-100 shadow-sm text-gray-700">Criptografia (AES-256)</span>
+                    <span class="bg-white px-3 py-1.5 rounded-md border border-orange-100 shadow-sm text-gray-700">Hash para Integridade (SHA-256)</span>
+                    <span class="bg-white px-3 py-1.5 rounded-md border border-orange-100 shadow-sm text-gray-700">Autenticação (Certificados / PSK)</span>
+                    <span class="bg-white px-3 py-1.5 rounded-md border border-orange-100 shadow-sm text-gray-700">Split Tunneling vs Full Tunneling</span>
+                </div>
+            </div>
+
+            <div class="mt-10 flex justify-between items-center border-t border-gray-100 pt-6">
+                <button class="prev-btn text-slate-500 hover:text-senai-blue font-semibold flex items-center gap-2 transition-colors" data-prev="mecanismos">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Tópico Anterior
+                </button>
+                <button class="next-btn bg-senai-orange text-white font-semibold px-8 py-3 rounded-lg shadow-md hover-bg-senai-orange transition-all flex items-center gap-2" data-next="normas">
+                    Próximo Tópico 
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="normas" class="tab-content bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center">
+                 <span class="bg-senai-blue text-white w-8 h-8 rounded flex items-center justify-center mr-3 text-sm">3.3</span>
+                Normas de Segurança da Informação
+            </h2>
+            <p class="mb-6 text-gray-700 leading-relaxed">As normas fornecem um framework (estrutura) comprovado internacionalmente para implementar, manter e melhorar a segurança da informação, guiando não apenas a TI, mas toda a organização.</p>
+
+            <div class="bg-senai-blue text-white p-6 rounded-xl mb-6 shadow-md relative overflow-hidden">
+                <!-- Decorative background -->
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
+                
+                <h3 class="text-2xl font-bold mb-3 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-senai-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                    Família ISO/IEC 27000
+                </h3>
+                <p class="text-blue-100 mb-6 font-medium">É o padrão ouro global para Gestão de Segurança da Informação.</p>
+                
+                <div class="grid sm:grid-cols-2 gap-6 relative z-10">
+                    <div class="bg-white/10 p-5 rounded-lg border border-white/20 backdrop-blur-sm hover:bg-white/15 transition-colors">
+                        <span class="font-bold text-senai-orange block text-xl mb-2">ISO 27001</span>
+                        <p class="text-sm text-blue-50 leading-relaxed">Define os requisitos para o SGSI (Sistema de Gestão de Segurança da Informação). É a norma pela qual a empresa é certificada.</p>
+                    </div>
+                    <div class="bg-white/10 p-5 rounded-lg border border-white/20 backdrop-blur-sm hover:bg-white/15 transition-colors">
+                        <span class="font-bold text-senai-orange block text-xl mb-2">ISO 27002</span>
+                        <p class="text-sm text-blue-50 leading-relaxed">É um código de práticas. Detalha os controles de segurança (como senhas, backup, controle de acesso) sugeridos na 27001.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-l-4 border-slate-400 p-4 rounded-r-lg">
+                <p class="text-sm text-slate-700">Outras regulamentações importantes que impactam a segurança de redes incluem a <strong class="text-slate-900">LGPD (Lei Geral de Proteção de Dados - Brasil)</strong> e o <strong class="text-slate-900">Marco Civil da Internet</strong>, que exigem retenção de logs, privacidade desde a concepção e consentimento.</p>
+            </div>
+
+            <div class="mt-10 flex justify-between items-center border-t border-gray-100 pt-6">
+                <button class="prev-btn text-slate-500 hover:text-senai-blue font-semibold flex items-center gap-2 transition-colors" data-prev="vpn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Tópico Anterior
+                </button>
+                <button class="next-btn bg-senai-orange text-white font-semibold px-8 py-3 rounded-lg shadow-md hover-bg-senai-orange transition-all flex items-center gap-2" data-next="politicas">
+                    Próximo Tópico 
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="politicas" class="tab-content bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center">
+                 <span class="bg-senai-blue text-white w-8 h-8 rounded flex items-center justify-center mr-3 text-sm">3.4</span>
+                Políticas de Segurança de Redes (PSI)
+            </h2>
+            
+            <div class="mb-8">
+                <h3 class="font-bold text-xl text-slate-800 mb-3 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-senai-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Definição e Requisitos
+                </h3>
+                <p class="text-gray-700 leading-relaxed p-4 bg-slate-50 rounded-lg border border-slate-100">A Política de Segurança da Informação (PSI) é o documento formal que dita as regras, diretrizes e responsabilidades sobre o uso dos recursos tecnológicos. Os requisitos básicos são garantir a <strong>Tríade CIA</strong> (Confidencialidade, Integridade e Disponibilidade).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="border-2 border-dashed border-slate-200 p-5 rounded-xl bg-white hover:border-senai-blue transition-colors">
+                    <h3 class="font-bold text-slate-800 mb-3 text-lg">3.4.3 Documentação Técnica</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">A PSI é o nível estratégico. Abaixo dela, precisamos de documentação técnica detalhada, como manuais de configuração de firewalls, topologias de rede atualizadas e inventários de ativos (hardwares e IPs).</p>
+                </div>
+                <div class="border-2 border-dashed border-slate-200 p-5 rounded-xl bg-white hover:border-senai-blue transition-colors">
+                    <h3 class="font-bold text-slate-800 mb-3 text-lg">3.4.4 Tipos de Procedimentos</h3>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="flex items-start">
+                            <span class="text-senai-orange mr-2 font-bold">•</span>
+                            <span><strong>POPs (Procedimentos Operacionais Padrão):</strong> Guias passo a passo (ex: Como criar um usuário na VPN).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-senai-orange mr-2 font-bold">•</span>
+                            <span><strong>Planos de Resposta a Incidentes:</strong> O que fazer se a rede for atacada.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-senai-orange mr-2 font-bold">•</span>
+                            <span><strong>Plano de Recuperação de Desastres (DRP).</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl flex flex-col sm:flex-row gap-6 items-center border border-blue-100">
+                <div class="flex-1">
+                    <h3 class="font-bold text-senai-blue mb-3 text-lg">3.4.5 Revisão e 3.4.6 Conscientização</h3>
+                    <p class="text-sm text-gray-700 mb-3 leading-relaxed">Uma PSI engavetada é inútil. Ela exige <strong>revisão periódica, aprovação da alta gestão e implantação</strong> contínua (mínimo anual).</p>
+                    <p class="text-sm text-gray-700 leading-relaxed bg-white/60 p-3 rounded border border-white">O elo mais fraco da segurança é o ser humano. Por isso, programas de <strong>conscientização e capacitação</strong> (treinamentos contra phishing, engenharia social) são fundamentais para que a política funcione na prática corporativa.</p>
+                </div>
+                <div class="w-24 h-24 flex-shrink-0 bg-white p-3 rounded-full shadow-sm">
+                    <svg class="text-senai-orange w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </div>
+            </div>
+
+            <div class="mt-10 flex justify-between items-center border-t border-gray-100 pt-6">
+                <button class="prev-btn text-slate-500 hover:text-senai-blue font-semibold flex items-center gap-2 transition-colors" data-prev="normas">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Tópico Anterior
+                </button>
+                <button class="next-btn bg-green-600 text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-green-700 transition-all flex items-center gap-2" data-next="exercicios">
+                    Ir para Avaliação Final
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="exercicios" class="tab-content bg-white p-8 rounded-xl shadow-md border-t-8 border-senai-orange relative">
+            <div class="absolute top-0 right-0 -mt-6 mr-6 bg-senai-orange text-white p-3 rounded-full shadow-lg">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+            </div>
+            
+            <h2 class="text-3xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-3">Avaliação de Aprendizagem</h2>
+            <p class="text-gray-600 mb-8 text-lg">Responda às 10 questões abaixo para consolidar seu conhecimento. Clique na alternativa desejada e depois em "Finalizar Avaliação".</p>
+
+            <div id="quiz-container" class="space-y-8">
+                <!-- As questões serão injetadas via JavaScript -->
+            </div>
+
+            <div id="quiz-results" class="hidden mt-10 p-8 bg-slate-50 rounded-xl text-center border-2 border-dashed border-slate-300">
+                <img src="image_c61980.png" alt="SENAI" class="h-10 mx-auto mb-4 opacity-50">
+                <h3 class="text-3xl font-bold text-senai-blue mb-2">Resultado Final</h3>
+                <div class="flex justify-center items-baseline mb-4">
+                    <span id="score" class="text-6xl font-black text-senai-orange">0</span>
+                    <span class="text-2xl text-slate-400 font-bold ml-2">/ 10</span>
+                </div>
+                <p id="score-message" class="text-lg text-slate-700 font-medium max-w-lg mx-auto"></p>
+                <button onclick="resetQuiz()" class="mt-8 bg-senai-blue text-white font-bold px-8 py-3 rounded-lg shadow-md hover:bg-senai-blue-dark transition-colors inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Tentar Novamente
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Dados do Quiz
+        const questions = [
+            {
+                question: "1. Qual é a principal função de um Firewall em uma rede de computadores?",
+                options: [
+                    "Aumentar a velocidade da conexão de internet.",
+                    "Analisar o código fonte de programas maliciosos em anexos de e-mail.",
+                    "Monitorar e controlar o tráfego de rede de entrada e saída com base em regras de segurança.",
+                    "Fazer o roteamento de pacotes exclusivamente dentro de uma rede local (LAN)."
+                ],
+                answer: 2,
+                explanation: "O Firewall atua como uma barreira de controle de tráfego (portas/IPs) entre redes confiáveis e não confiáveis."
+            },
+            {
+                question: "2. Em relação a IDS e IPS, é correto afirmar que:",
+                options: [
+                    "Ambos são sistemas passivos que apenas registram alertas em logs.",
+                    "O IDS detecta intrusões gerando alertas, enquanto o IPS detecta e bloqueia ativamente o tráfego malicioso.",
+                    "O IPS é um software antivírus para estações de trabalho, e o IDS é voltado para servidores web.",
+                    "O IDS bloqueia ativamente as conexões, enquanto o IPS atua apenas gerando relatórios de tráfego."
+                ],
+                answer: 1,
+                explanation: "Intrusion Detection System (IDS) detecta e alerta (passivo). Intrusion Prevention System (IPS) detecta e age derrubando o pacote/conexão (ativo)."
+            },
+            {
+                question: "3. O que é um Appliance de Segurança, como um UTM (Unified Threat Management)?",
+                options: [
+                    "Um equipamento (hardware/software) que consolida múltiplas funções de segurança (Firewall, IPS, Antivírus) em uma única plataforma.",
+                    "Um software gratuito focado exclusivamente na criptografia de senhas locais dos usuários.",
+                    "Um servidor em nuvem que serve apenas para armazenar backups de banco de dados corporativos.",
+                    "Um roteador doméstico básico sem configurações avançadas de bloqueio."
+                ],
+                answer: 0,
+                explanation: "UTM consolida diversos recursos em um único appliance, facilitando a gestão."
+            },
+            {
+                question: "4. Uma empresa precisa conectar sua filial em São Paulo à matriz no Rio de Janeiro de forma segura pela Internet, garantindo que o tráfego passe transparente para os usuários. Qual tipo de VPN é o mais indicado?",
+                options: [
+                    "VPN Client-to-Site.",
+                    "VPN Site-to-Site.",
+                    "VPN Proxy Reverso.",
+                    "Conexão via SSH puro em cada máquina."
+                ],
+                answer: 1,
+                explanation: "Site-to-Site conecta duas redes físicas diferentes pela Internet, sendo transparente para os dispositivos finais dentro dessas redes."
+            },
+            {
+                question: "5. Qual dos protocolos abaixo é amplamente utilizado em conexões VPN do tipo Client-to-Site por usar a porta padrão HTTPS (443), facilitando a passagem por firewalls restritivos?",
+                options: [
+                    "IPsec",
+                    "PPTP",
+                    "OpenVPN / SSL",
+                    "L2TP"
+                ],
+                answer: 2,
+                explanation: "OpenVPN e VPNs baseadas em SSL/TLS mascaram o tráfego como navegação web comum (porta 443)."
+            },
+            {
+                question: "6. A qual família de normas internacionais pertence o padrão focado na implantação do Sistema de Gestão de Segurança da Informação (SGSI)?",
+                options: [
+                    "ISO 9001",
+                    "ISO 14000",
+                    "ISO/IEC 27000",
+                    "IEEE 802.11"
+                ],
+                answer: 2,
+                explanation: "A família ISO/IEC 27000 (especialmente 27001 e 27002) é a referência internacional para Segurança da Informação."
+            },
+            {
+                question: "7. O que a ISO/IEC 27002 fornece especificamente para uma organização?",
+                options: [
+                    "A certificação obrigatória para operar no Brasil.",
+                    "O hardware necessário para bloquear ataques de negação de serviço (DDoS).",
+                    "Um código de melhores práticas detalhando os controles de segurança para o SGSI.",
+                    "O software específico de configuração de VPN."
+                ],
+                answer: 2,
+                explanation: "Enquanto a 27001 define os requisitos para certificação, a 27002 funciona como um guia de melhores práticas e controles detalhados."
+            },
+            {
+                question: "8. Sobre Políticas de Segurança de Redes (PSI), assinale a alternativa CORRETA:",
+                options: [
+                    "É um documento informal, criado exclusivamente pelos estagiários de TI.",
+                    "É um documento formal que estabelece as regras e diretrizes de uso dos recursos tecnológicos, devendo ser aprovado pela alta gestão.",
+                    "Uma vez criada, a PSI nunca mais deve ser alterada ou revisada.",
+                    "A PSI contém exclusivamente códigos de configuração de roteadores e switches Cisco."
+                ],
+                answer: 1,
+                explanation: "A PSI é o documento corporativo de mais alto nível sobre segurança, exigindo respaldo da diretoria."
+            },
+            {
+                question: "9. Documentos que descrevem guias passo a passo para a equipe técnica executar tarefas específicas (ex: como configurar o backup diário) são chamados de:",
+                options: [
+                    "Políticas de Nível Estratégico.",
+                    "Termos de Confidencialidade (NDA).",
+                    "Procedimentos Operacionais Padrão (POPs).",
+                    "Logs de Auditoria."
+                ],
+                answer: 2,
+                explanation: "Os POPs materializam a Política em ações técnicas repetíveis e documentadas."
+            },
+            {
+                question: "10. Por que as campanhas de 'Conscientização e Capacitação' (tópico 3.4.6) são fundamentais na implantação de uma Política de Segurança?",
+                options: [
+                    "Porque são exigidas pelos fabricantes de firewalls para manter a garantia do equipamento.",
+                    "Para ensinar todos os funcionários da empresa a programar em Python.",
+                    "Porque o erro humano (como clicar em phishing) é frequentemente o elo mais fraco da segurança, contornando proteções técnicas.",
+                    "Para substituir a necessidade de ter senhas nos sistemas da empresa."
+                ],
+                answer: 2,
+                explanation: "Treinamento reduz o risco de ataques de engenharia social, onde o usuário é enganado a abrir portas para o invasor."
+            }
+        ];
+
+        let userAnswers = new Array(questions.length).fill(null);
+        let quizSubmitted = false;
+
+        // Controle de Abas e Progresso
+        const tabs = document.querySelectorAll('.tab-content');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        
+        let visitedTabs = new Set(['mecanismos']);
+
+        function updateProgress() {
+            const percentage = Math.round((visitedTabs.size / tabs.length) * 100);
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `${percentage}%`;
+        }
+
+        function switchTab(targetId) {
+            // Esconde todas
+            tabs.forEach(tab => tab.classList.remove('active'));
+            tabBtns.forEach(btn => {
+                btn.classList.remove('bg-white', 'text-senai-blue', 'border-senai-orange', 'text-senai-orange', 'rounded-t-md');
+                if(btn.dataset.target === 'exercicios') {
+                    btn.classList.add('text-senai-orange', 'border-transparent');
+                } else {
+                    btn.classList.add('text-blue-100', 'border-transparent');
+                }
+            });
+
+            // Mostra a selecionada
+            document.getElementById(targetId).classList.add('active');
+            const activeBtn = document.querySelector(`.tab-btn[data-target="${targetId}"]`);
+            activeBtn.classList.remove('text-blue-100', 'border-transparent', 'text-senai-orange');
+            
+            // Estilo ativo estilo "aba de pasta"
+            activeBtn.classList.add('bg-white', 'text-senai-blue', 'border-senai-orange', 'rounded-t-md');
+
+            visitedTabs.add(targetId);
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => switchTab(e.target.dataset.target));
+        });
+
+        document.querySelectorAll('.next-btn, .prev-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const target = e.target.dataset.next || e.target.dataset.prev;
+                switchTab(target);
+            });
+        });
+
+        // Renderizar Quiz
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizContainer.innerHTML = '';
+            questions.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'border border-slate-200 rounded-xl p-6 bg-white shadow-sm';
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, oIndex) => {
+                    optionsHtml += `
+                        <div class="quiz-option border-2 border-slate-100 rounded-lg p-4 mb-3 flex items-center" 
+                             onclick="selectOption(${qIndex}, ${oIndex})" id="opt-${qIndex}-${oIndex}">
+                            <div class="w-6 h-6 rounded-full border-2 border-slate-300 mr-4 flex-shrink-0 flex items-center justify-center pointer-events-none transition-colors" id="circle-${qIndex}-${oIndex}"></div>
+                            <span class="text-slate-700 font-medium pointer-events-none">${opt}</span>
+                        </div>
+                    `;
+                });
+
+                questionDiv.innerHTML = `
+                    <h4 class="font-bold text-senai-blue text-lg mb-5 flex items-start">
+                        <span class="bg-blue-100 text-senai-blue text-sm px-2 py-1 rounded mr-3 mt-0.5">${qIndex + 1}</span>
+                        ${q.question.substring(3)} <!-- Remove o numero original da string -->
+                    </h4>
+                    <div class="options-container pl-2" id="container-${qIndex}">
+                        ${optionsHtml}
+                    </div>
+                    <div id="feedback-${qIndex}" class="mt-4 p-4 rounded-lg text-sm hidden font-medium border"></div>
+                `;
+                quizContainer.appendChild(questionDiv);
+            });
+
+            const submitBtn = document.createElement('button');
+            submitBtn.className = 'w-full bg-senai-orange text-white font-bold py-4 rounded-xl shadow-md hover-bg-senai-orange transition-all mt-8 text-lg flex justify-center items-center gap-2';
+            submitBtn.innerHTML = 'Finalizar Avaliação <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            submitBtn.onclick = evaluateQuiz;
+            quizContainer.appendChild(submitBtn);
+        }
+
+        function selectOption(qIndex, oIndex) {
+            if (quizSubmitted) return;
+
+            userAnswers[qIndex] = oIndex;
+            
+            // Limpa seleções anteriores da mesma questão
+            for (let i = 0; i < questions[qIndex].options.length; i++) {
+                const optEl = document.getElementById(`opt-${qIndex}-${i}`);
+                const circleEl = document.getElementById(`circle-${qIndex}-${i}`);
+                optEl.classList.remove('selected');
+                circleEl.innerHTML = '';
+                circleEl.classList.remove('bg-blue-500', 'border-blue-500');
+            }
+
+            // Marca a nova seleção
+            const selectedOpt = document.getElementById(`opt-${qIndex}-${oIndex}`);
+            const selectedCircle = document.getElementById(`circle-${qIndex}-${oIndex}`);
+            selectedOpt.classList.add('selected');
+            selectedCircle.classList.add('bg-senai-blue', 'border-senai-blue');
+            selectedCircle.innerHTML = '<div class="w-2.5 h-2.5 bg-white rounded-full"></div>';
+        }
+
+        function evaluateQuiz() {
+            // Verifica se respondeu todas
+            if (userAnswers.includes(null)) {
+                alert("Por favor, responda a todas as questões antes de finalizar.");
+                return;
+            }
+
+            quizSubmitted = true;
+            let score = 0;
+
+            questions.forEach((q, qIndex) => {
+                const userAns = userAnswers[qIndex];
+                const isCorrect = userAns === q.answer;
+                const feedbackEl = document.getElementById(`feedback-${qIndex}`);
+
+                // Destaca resposta do usuário
+                const userOptEl = document.getElementById(`opt-${qIndex}-${userAns}`);
+                if (isCorrect) {
+                    userOptEl.classList.add('correct');
+                    score++;
+                    feedbackEl.className = "mt-4 p-4 rounded-lg text-sm font-medium border bg-green-50 border-green-200 text-green-800 flex items-start gap-2";
+                    feedbackEl.innerHTML = `<svg class="w-5 h-5 flex-shrink-0 text-green-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <div><strong>Correto!</strong> ${q.explanation}</div>`;
+                } else {
+                    userOptEl.classList.add('incorrect');
+                    // Mostra qual era a certa
+                    document.getElementById(`opt-${qIndex}-${q.answer}`).classList.add('correct');
+                    feedbackEl.className = "mt-4 p-4 rounded-lg text-sm font-medium border bg-red-50 border-red-200 text-red-800 flex items-start gap-2";
+                    feedbackEl.innerHTML = `<svg class="w-5 h-5 flex-shrink-0 text-red-600 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> <div><strong>Incorreto.</strong> ${q.explanation}</div>`;
+                }
+                
+                feedbackEl.classList.remove('hidden');
+                
+                // Desabilita cliques
+                for (let i = 0; i < q.options.length; i++) {
+                    document.getElementById(`opt-${qIndex}-${i}`).style.cursor = 'default';
+                }
+            });
+
+            // Mostra resultado final
+            document.getElementById('quiz-results').classList.remove('hidden');
+            document.getElementById('score').innerText = score;
+            
+            const msgEl = document.getElementById('score-message');
+            if (score === 10) msgEl.innerText = "Excelente! Você dominou o conteúdo de Segurança em Redes.";
+            else if (score >= 7) msgEl.innerText = "Muito bom! Você tem um ótimo entendimento do assunto.";
+            else msgEl.innerText = "Você precisa revisar alguns conceitos. Retorne às abas anteriores e tente novamente.";
+
+            // Esconde botão de finalizar original
+            event.target.style.display = 'none';
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            quizSubmitted = false;
+            document.getElementById('quiz-results').classList.add('hidden');
+            renderQuiz();
+            window.scrollTo(0, document.getElementById('exercicios').offsetTop);
+        }
+
+        // Inicializa
+        renderQuiz();
+        updateProgress();
+
+    </script>
+</body>
+</html>

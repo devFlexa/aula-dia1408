@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula: Infraestrutura e Interconexão de Redes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+        color: #1f2937;
+      }
+      .content-section {
+        scroll-margin-top: 6rem;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      .quiz-option {
+        transition: all 0.2s ease;
+      }
+      .quiz-option:hover {
+        background-color: #e2e8f0;
+      }
+      .quiz-option.selected {
+        background-color: #dbeafe;
+        border-color: #3b82f6;
+      }
+      .correct {
+        background-color: #d1fae5 !important;
+        border-color: #10b981 !important;
+      }
+      .incorrect {
+        background-color: #fee2e2 !important;
+        border-color: #ef4444 !important;
+      }
+      .bg-senai-blue {
+        background-color: #004687;
+      } /* A bit darker, more standard SENAI blue */
+      .text-senai-blue {
+        color: #004687;
+      }
+      .border-senai-blue {
+        border-color: #004687;
+      }
+
+      .bg-senai-red {
+        background-color: #f25b22;
+      } /* Typical SENAI orange/red */
+      .hover\:bg-senai-red-dark:hover {
+        background-color: #d94a18;
+      }
+      .text-senai-red {
+        color: #f25b22;
+      }
+      .border-senai-red {
+        border-color: #f25b22;
+      }
+
+      /* Tab functionality styles */
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Navigation -->
+    <nav class="bg-senai-blue text-white shadow-lg fixed w-full z-20 top-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20">
+          <div class="flex items-center">
+            <img
+              src="./senai-logo.png"
+              alt="SENAI Logo"
+              class="h-10 mr-4 bg-white p-1 rounded"
+            />
+            <span
+              class="font-bold text-lg tracking-tight hidden sm:block border-l border-white/30 pl-4 ml-2"
+              >EAD: Redes de Comunicação</span
+            >
+          </div>
+          <div class="hidden md:flex items-center space-x-4">
+            <button
+              onclick="switchTab('unidade1')"
+              class="nav-btn px-3 py-2 rounded-md text-sm font-medium transition hover:bg-white/10"
+              id="nav-btn-unidade1"
+            >
+              Unidade 1
+            </button>
+            <button
+              onclick="switchTab('unidade2')"
+              class="nav-btn px-3 py-2 rounded-md text-sm font-medium transition hover:bg-white/10"
+              id="nav-btn-unidade2"
+            >
+              Unidade 2
+            </button>
+          </div>
+          <!-- Mobile menu button (Simplified for this context) -->
+          <div class="md:hidden flex items-center">
+            <select
+              onchange="switchTab(this.value)"
+              class="bg-senai-blue text-white text-sm p-2 rounded border border-white/30 focus:outline-none"
+            >
+              <option value="unidade1">Unidade 1</option>
+              <option value="unidade2">Unidade 2</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+      <!-- ============================================== -->
+      <!-- UNIDADE 1 CONTAINER -->
+      <!-- ============================================== -->
+      <div id="unidade1" class="tab-content">
+        <!-- Header -->
+        <header
+          class="bg-white rounded-xl shadow-sm p-8 mb-8 border-t-4 border-senai-red border border-gray-100"
+        >
+          <div class="flex items-center gap-3 mb-2">
+            <span
+              class="bg-senai-blue text-white text-xs font-bold px-2 py-1 rounded"
+              >MÓDULO BÁSICO</span
+            >
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            Unidade 1: Infraestrutura de Redes de Comunicação
+          </h1>
+          <p class="text-gray-600 text-lg">
+            Bem-vindo(a) à nossa aula do SENAI-RS sobre os fundamentos físicos e
+            normativos da infraestrutura de redes. Estude o material abaixo e
+            depois teste seus conhecimentos.
+          </p>
+        </header>
+
+        <!-- Theoretical Content U1 -->
+        <div
+          class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 mb-8"
+        >
+          <h2
+            class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center"
+          >
+            <i class="fas fa-book-open mr-3 text-senai-red"></i> Material de
+            Estudo
+          </h2>
+
+          <!-- 1.1 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >1.1</span
+              >
+              Projeto físico de redes
+            </h3>
+            <p class="mb-4 text-gray-700 pl-11">
+              O projeto físico é a base de qualquer rede confiável. Ele traduz
+              as necessidades lógicas em componentes reais.
+            </p>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <h4 class="font-medium text-gray-800">1.1.1 Simbologias</h4>
+                <p class="text-sm text-gray-600">
+                  Utilizam-se padrões (como os da Cisco ou diagramas Visio) para
+                  representar roteadores, switches, firewalls e tipos de
+                  conexões, garantindo que qualquer profissional entenda a
+                  topologia proposta.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">1.1.2 Requisitos</h4>
+                <p class="text-sm text-gray-600">
+                  Envolve o levantamento de necessidades: largura de banda
+                  esperada, quantidade de pontos de rede, distância máxima dos
+                  cabos (ex: limite de 100m para par trançado), redundância e
+                  escalabilidade futura.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1.2 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >1.2</span
+              >
+              Meios de rede wireless
+            </h3>
+            <p class="mb-4 text-gray-700 pl-11">
+              As redes sem fio (WLANs) utilizam ondas de radiofrequência para
+              transmitir dados, oferecendo mobilidade, conceito fundamental nos
+              laboratórios de Indústria 4.0 do SENAI.
+            </p>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  1.2.1 Tipos e características
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Operam principalmente nas bandas de 2.4 GHz (maior alcance,
+                  menor velocidade) e 5 GHz (menor alcance, maior velocidade).
+                  Os padrões IEEE 802.11 (Wi-Fi 4, 5, 6) definem as tecnologias
+                  de modulação e taxas de dados.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">1.2.2 Interferências</h4>
+                <p class="text-sm text-gray-600">
+                  Sinais wireless sofrem atenuação por obstáculos físicos
+                  (paredes de concreto, metal) e interferência eletromagnética
+                  (micro-ondas, telefones sem fio, redes vizinhas no mesmo
+                  canal).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1.3 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >1.3</span
+              >
+              Instalação
+            </h3>
+            <p class="mb-4 text-gray-700 pl-11">
+              A correta instalação dos componentes físicos dita a qualidade do
+              sinal e a vida útil da rede.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 ml-11">
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-1 text-sm">
+                  1.3.1 Conectores e 1.3.2 Cabos
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Cabos de par trançado (Cat5e, Cat6) utilizam conectores RJ-45.
+                  Fibras ópticas usam conectores como LC, SC ou ST, oferecendo
+                  imunidade a ruídos elétricos e maiores distâncias.
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-1 text-sm">
+                  1.3.3 Passivos de redes
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Equipamentos que não necessitam de energia elétrica para
+                  alterar o sinal: Patch Panels (organizadores de cabos), Racks,
+                  calhas e tomadas (keystones).
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-1 text-sm">
+                  1.3.4 Ativos de redes
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Equipamentos que processam ou amplificam o sinal: Switches
+                  (distribuição local), Roteadores (interligação de redes),
+                  Access Points (sinal sem fio).
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-1 text-sm">
+                  1.3.5 Acessórios
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Guias de cabos, abraçadeiras (velcro recomendado), painéis de
+                  fechamento e no-breaks (UPS) para garantir a organização e
+                  proteção física.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1.4 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >1.4</span
+              >
+              Teste e manutenção
+            </h3>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  1.4.1 Ferramentas de testes físicos
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Multímetros, testadores de continuidade (cable testers),
+                  localizadores de falhas e certificadores de cabos (fluke).
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  1.4.2 Ferramentas de software
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Sistemas NMS (Network Management System) como Zabbix, PRTG ou
+                  Nagios utilizam protocolos como SNMP para monitorar tráfego,
+                  uso de CPU e disponibilidade (ping).
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  1.4.3 Requisitos de certificação
+                </h4>
+                <p class="text-sm text-gray-600">
+                  A certificação garante que o cabo instalado atende às normas
+                  de desempenho (ex: parâmetros de NEXT, FEXT, Atenuação). É
+                  obrigatória para garantias estendidas de fabricantes.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1.5 e 1.6 -->
+          <section class="content-section">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >1.5</span
+              >
+              Documentação e Normas
+            </h3>
+            <div class="ml-11">
+              <p class="text-gray-700 mb-3 text-sm">
+                <strong>1.5 Documentação:</strong> Fundamental para futuras
+                manutenções. Inclui:
+              </p>
+              <ul class="list-disc ml-5 text-sm text-gray-600 mb-4 space-y-1">
+                <li>
+                  <strong>1.5.1 Relatório de testes:</strong> Resultados
+                  exportados dos certificadores de cabos provando a qualidade do
+                  link.
+                </li>
+                <li>
+                  <strong>1.5.2 Relatório de implantação:</strong> Topologia
+                  atualizada (As-Built), identificação das portas (labels) e
+                  senhas padrão alteradas.
+                </li>
+              </ul>
+              <p class="text-gray-700 mb-2 text-sm">
+                <strong>1.6 Normas de Cabeamento Estruturado:</strong>
+              </p>
+              <p class="text-sm text-gray-600">
+                O cabeamento deve seguir normas internacionais para garantir
+                interoperabilidade. As principais são a
+                <strong>TIA/EIA-568</strong> (diretrizes de cabeamento de
+                telecomunicações comerciais), ISO/IEC 11801 e, no Brasil, a
+                <strong>NBR 14565</strong>. O cumprimento destas normas é
+                exigido nas práticas industriais do SENAI.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quiz Section U1 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+          <div
+            class="flex flex-col md:flex-row md:justify-between md:items-center border-b-2 border-gray-100 pb-4 mb-6 gap-4"
+          >
+            <h2 class="text-2xl font-bold text-senai-blue flex items-center">
+              <i class="fas fa-pencil-alt mr-3 text-senai-red"></i> Atividade
+              Avaliativa - Unidade 1
+            </h2>
+            <span
+              class="bg-blue-50 text-senai-blue text-xs font-bold px-3 py-1 rounded-full border border-blue-100 whitespace-nowrap"
+              >10 Questões</span
+            >
+          </div>
+
+          <p class="text-gray-600 mb-6">
+            Responda às questões sobre Infraestrutura de Redes. Ao final, clique
+            em "Verificar Respostas".
+          </p>
+
+          <form id="quiz-form-u1">
+            <div id="questions-container-u1" class="space-y-6"></div>
+
+            <div
+              class="mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4"
+            >
+              <button
+                type="button"
+                id="btn-submit-u1"
+                class="w-full sm:w-auto bg-senai-red hover:bg-senai-red-dark text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200 flex items-center justify-center"
+              >
+                <i class="fas fa-check-circle mr-2"></i> Verificar Respostas
+              </button>
+              <div
+                id="result-display-u1"
+                class="hidden text-lg font-bold px-4 py-3 rounded-lg w-full sm:w-auto text-center"
+              ></div>
+              <button
+                type="button"
+                id="btn-retry-u1"
+                class="hidden w-full sm:w-auto bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg shadow transition duration-200 flex items-center justify-center"
+              >
+                <i class="fas fa-redo mr-2"></i> Refazer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- UNIDADE 2 CONTAINER -->
+      <!-- ============================================== -->
+      <div id="unidade2" class="tab-content active">
+        <!-- Header -->
+        <header
+          class="bg-white rounded-xl shadow-sm p-8 mb-8 border-t-4 border-senai-red border border-gray-100"
+        >
+          <div class="flex items-center gap-3 mb-2">
+            <span
+              class="bg-senai-blue text-white text-xs font-bold px-2 py-1 rounded"
+              >MÓDULO AVANÇADO</span
+            >
+          </div>
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            Unidade 2: Comutação e Interconexão de Redes
+          </h1>
+          <p class="text-gray-600 text-lg">
+            Nesta unidade, abordaremos como os ativos de rede tomam decisões
+            para encaminhar dados, os protocolos que regem a comunicação e as
+            práticas de configuração e segurança.
+          </p>
+        </header>
+
+        <!-- Theoretical Content U2 -->
+        <div
+          class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 mb-8"
+        >
+          <h2
+            class="text-2xl font-bold text-senai-blue border-b-2 border-gray-100 pb-3 mb-6 flex items-center"
+          >
+            <i class="fas fa-server mr-3 text-senai-red"></i> Material de Estudo
+            Expandido
+          </h2>
+
+          <!-- 2.1 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >2.1</span
+              >
+              Ativos de Redes
+            </h3>
+            <p class="mb-4 text-gray-700 pl-11">
+              Os ativos de rede são os componentes inteligentes que gerenciam,
+              direcionam e controlam o tráfego de dados.
+            </p>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  2.1.1 Simbologias e 2.1.2 Características
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Em topologias de rede, usamos simbologia universal:
+                  <strong>Roteadores</strong> (círculos com setas cruzadas)
+                  operam na Camada 3 (Rede) e utilizam tabelas de roteamento
+                  baseadas em IP para conectar redes diferentes.
+                  <strong>Switches</strong> (retângulos com setas bidirecionais)
+                  operam na Camada 2 (Enlace), aprendendo endereços MAC físicos
+                  para encaminhar quadros (frames) apenas para a porta de
+                  destino correta, reduzindo colisões de dados.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  2.1.3 Configuração e 2.1.4 Gerenciamento IOS e Arquivos
+                </h4>
+                <p class="text-sm text-gray-600">
+                  Equipamentos Cisco utilizam o
+                  <strong>Cisco IOS (Internetwork Operating System)</strong>. A
+                  configuração inicial é feita via cabo Console. O IOS opera em
+                  modos hierárquicos: <em>User EXEC</em> (básico),
+                  <em>Privileged EXEC</em> (visualização total) e
+                  <em>Global Configuration</em> (alterações). O gerenciamento de
+                  arquivos é vital: o <code>running-config</code> (na RAM)
+                  contém as configurações ativas, enquanto o
+                  <code>startup-config</code> (na NVRAM) contém as configurações
+                  salvas que são carregadas na inicialização.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.2 e 2.3 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >2.2</span
+              >
+              Arquiteturas e Comutação (2.3)
+            </h3>
+            <div class="ml-11 space-y-5">
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-2 text-sm">
+                  2.2.1 Multicamadas e 2.2.2 Modelo Hierárquico
+                </h4>
+                <p class="text-sm text-gray-600">
+                  O design hierárquico da Cisco divide a rede em três camadas
+                  funcionais: <strong>Acesso</strong> (Switches L2 conectando
+                  usuários finais; foco em segurança de porta),
+                  <strong>Distribuição</strong> (Switches Multicamada / L3 que
+                  roteiam entre VLANs e aplicam políticas de acesso) e
+                  <strong>Núcleo (Core)</strong> (Backbone de altíssima
+                  velocidade interconectando módulos de distribuição, focado
+                  apenas em comutação rápida sem filtros).
+                </p>
+              </div>
+              <div class="bg-gray-50 p-4 rounded border border-gray-200">
+                <h4 class="font-medium text-senai-blue mb-2 text-sm">
+                  2.3 Métodos de Comutação de Dados
+                </h4>
+                <p class="text-sm text-gray-600 mb-2">
+                  <strong>2.3.1 Configuração de Portas Tronco:</strong> Uma
+                  porta tronco (Trunk) transporta o tráfego de múltiplas VLANs
+                  simultaneamente. Utiliza o protocolo de encapsulamento
+                  <strong>IEEE 802.1Q</strong>, que insere uma "tag" (etiqueta)
+                  no quadro Ethernet para identificar a qual VLAN o dado
+                  pertence.
+                </p>
+                <p class="text-sm text-gray-600">
+                  <strong>2.3.2 Agregação de Links (EtherChannel):</strong>
+                  Permite agrupar múltiplas interfaces físicas (ex: 4 portas
+                  Gigabit) em uma única interface lógica (ex: 1 link de 4Gbps).
+                  Provê alta disponibilidade e balanceamento de carga,
+                  configurado via LACP (padrão IEEE) ou PAgP (proprietário
+                  Cisco).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.4 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >2.4</span
+              >
+              VLAN (Virtual LAN)
+            </h3>
+            <p class="mb-4 text-gray-700 pl-11">
+              VLANs dividem logicamente uma rede física, criando múltiplos
+              domínios de broadcast independentes, isolando tráfego de setores
+              (ex: RH, Engenharia) para maior segurança e menor
+              congestionamento.
+            </p>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  2.4.2 Configuração e 2.4.1 Roteamento inter VLAN
+                </h4>
+                <p class="text-sm text-gray-600">
+                  A configuração exige a criação da VLAN no Switch e a
+                  associação das portas em modo de Acesso (Access Mode). Como
+                  VLANs diferentes não se falam nativamente (são redes lógicas
+                  separadas), exige-se <strong>Roteamento Inter-VLAN</strong>.
+                  As técnicas mais comuns são o "Router-on-a-Stick" (uma única
+                  interface física do roteador dividida em subinterfaces lógicas
+                  virtuais, ex: Fa0/0.10, Fa0/0.20) ou através de SVI (Switched
+                  Virtual Interface) em Switches Layer 3.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.5 -->
+          <section class="content-section mb-8">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >2.5</span
+              >
+              Protocolos de Redes
+            </h3>
+            <div
+              class="ml-11 grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+            >
+              <div
+                class="border border-gray-200 p-4 rounded bg-white shadow-sm hover:shadow-md transition"
+              >
+                <h4
+                  class="font-semibold text-senai-blue text-sm mb-2 border-b pb-2"
+                >
+                  2.5.1 Rede e Transporte
+                </h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                  <li>
+                    <strong class="text-gray-800">IPv4 / IPv6:</strong>
+                    Endereçamento lógico. O IPv4 (32 bits) está esgotado, dando
+                    lugar ao IPv6 (128 bits, hexadecimal).
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">TCP:</strong> Protocolo de
+                    transporte orientado à conexão. Realiza o 3-way handshake
+                    para garantir entrega e ordenação.
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">UDP:</strong> Sem conexão.
+                    Rápido, mas não garante entrega. Ideal para streaming e
+                    VoIP.
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="border border-gray-200 p-4 rounded bg-white shadow-sm hover:shadow-md transition"
+              >
+                <h4
+                  class="font-semibold text-senai-blue text-sm mb-2 border-b pb-2"
+                >
+                  2.5.2 Enlace e WAN
+                </h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                  <li>
+                    <strong class="text-gray-800">ARP:</strong> Resolve
+                    endereços lógicos (IP) em físicos (MAC) na rede local.
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">PPP / HDLC:</strong>
+                    Protocolos de encapsulamento para links seriais
+                    ponto-a-ponto (WAN).
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">Frame Relay:</strong>
+                    Tecnologia WAN de comutação de pacotes legada, mas
+                    fundamental historicamente.
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="border border-gray-200 p-4 rounded bg-white shadow-sm hover:shadow-md transition"
+              >
+                <h4
+                  class="font-semibold text-senai-blue text-sm mb-2 border-b pb-2"
+                >
+                  2.5.3 Roteamento e Controle
+                </h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                  <li>
+                    <strong class="text-gray-800">STP / PVST:</strong> Bloqueiam
+                    portas redundantes em switches para evitar loops mortais de
+                    broadcast (Tempestades).
+                  </li>
+                  <li>
+                    <strong class="text-gray-800"
+                      >OSPF / EIGRP / BGP / RIPv2:</strong
+                    >
+                    Protocolos de roteamento dinâmico. OSPF usa o algoritmo de
+                    caminho mais curto (Link-State). BGP é usado na Internet
+                    global.
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">NAT:</strong> Traduz IPs
+                    privados para IPs públicos.
+                  </li>
+                  <li>
+                    <strong class="text-gray-800">HSRP / VRRP:</strong> Criam
+                    redundância de gateway (Roteador virtual). Se o principal
+                    falhar, o backup assume automaticamente.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2.6 -->
+          <section class="content-section">
+            <h3
+              class="text-xl font-semibold text-gray-800 mb-3 flex items-center"
+            >
+              <span
+                class="w-8 h-8 rounded bg-gray-100 text-senai-blue flex items-center justify-center text-sm mr-3"
+                >2.6</span
+              >
+              Redes Wireless: Configuração e Segurança
+            </h3>
+            <div class="ml-11 border-l-2 border-gray-200 pl-4 space-y-4">
+              <div>
+                <p class="text-sm text-gray-600">
+                  <strong>2.6.1 Estação Cliente e 2.6.2 Faixas:</strong>
+                  Dispositivos clientes (laptops, sensores IoT industriais)
+                  conectam-se a Access Points (APs) gerenciados por uma WLC
+                  (Wireless LAN Controller). É vital escolher corretamente a
+                  <strong>faixa de radiofrequência</strong>: a faixa de 2.4 GHz
+                  possui longo alcance mas apenas 3 canais que não se sobrepõem
+                  (1, 6, 11). A faixa de 5 GHz possui menor alcance, porém muito
+                  mais canais livres de interferência e maior largura de banda.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-medium text-gray-800">
+                  2.6.3 Segurança (Criptografia, Autenticação, Intrusão)
+                </h4>
+                <p class="text-sm text-gray-600">
+                  A segurança sem fio exige três pilares:
+                  <strong>Criptografia</strong> forte para ocultar dados
+                  interceptados (utilizando WPA2 ou o mais moderno WPA3 com
+                  criptografia AES); <strong>Autenticação</strong> robusta (em
+                  redes Enterprise usa-se o padrão 802.1X, conectando a base de
+                  dados do Wi-Fi ao servidor RADIUS/Active Directory da
+                  empresa); e sistemas de
+                  <strong
+                    >Prevenção à Intrusão (WIPS - Wireless Intrusion Prevention
+                    System)</strong
+                  >, que rastreiam o espectro de rádio para desconectar pontos
+                  de acesso falsos (Rogue APs) ou ataques de de-autenticação.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quiz Section U2 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+          <div
+            class="flex flex-col md:flex-row md:justify-between md:items-center border-b-2 border-gray-100 pb-4 mb-6 gap-4"
+          >
+            <h2 class="text-2xl font-bold text-senai-blue flex items-center">
+              <i class="fas fa-pencil-alt mr-3 text-senai-red"></i> Atividade
+              Avaliativa - Unidade 2
+            </h2>
+            <span
+              class="bg-blue-50 text-senai-blue text-xs font-bold px-3 py-1 rounded-full border border-blue-100 whitespace-nowrap"
+              >10 Questões</span
+            >
+          </div>
+
+          <p class="text-gray-600 mb-6">
+            Responda às questões sobre Comutação e Interconexão. Ao final,
+            clique em "Verificar Respostas".
+          </p>
+
+          <form id="quiz-form-u2">
+            <div id="questions-container-u2" class="space-y-6"></div>
+
+            <div
+              class="mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100"
+            >
+              <button
+                type="button"
+                id="btn-submit-u2"
+                class="w-full sm:w-auto bg-senai-red hover:bg-senai-red-dark text-white font-bold py-3 px-8 rounded-lg shadow transition duration-200 flex items-center justify-center"
+              >
+                <i class="fas fa-check-circle mr-2"></i> Verificar Respostas
+              </button>
+              <div
+                id="result-display-u2"
+                class="hidden text-lg font-bold px-4 py-3 rounded-lg w-full sm:w-auto text-center"
+              ></div>
+              <button
+                type="button"
+                id="btn-retry-u2"
+                class="hidden w-full sm:w-auto bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-lg shadow transition duration-200 flex items-center justify-center"
+              >
+                <i class="fas fa-redo mr-2"></i> Refazer
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-12 text-center text-gray-500 text-sm pb-8">
+        <div class="flex justify-center mb-4">
+          <img
+            src="image_d1ef46.png"
+            alt="SENAI Logo"
+            class="h-8 grayscale opacity-50"
+          />
+        </div>
+        <p>
+          &copy; 2026 SENAI-RS - Departamento Regional do Rio Grande do Sul.
+        </p>
+        <p class="mt-1">Cursos de Tecnologia da Informação - Modalidade EAD.</p>
+      </footer>
+    </main>
+
+    <script>
+      // Tab Navigation Logic
+      function switchTab(tabId) {
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+
+        // Reset nav button styles
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.remove("bg-white/20", "border-b-2", "border-white");
+        });
+
+        // Show selected tab
+        document.getElementById(tabId).classList.add("active");
+
+        // Highlight active nav button
+        const activeBtn = document.getElementById("nav-btn-" + tabId);
+        if (activeBtn)
+          activeBtn.classList.add("bg-white/20", "border-b-2", "border-white");
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Initialize active tab style
+      document
+        .getElementById("nav-btn-unidade2")
+        .classList.add("bg-white/20", "border-b-2", "border-white");
+
+      // ==========================================
+      // QUIZ DATA
+      // ==========================================
+
+      const quizData = {
+        u1: {
+          questions: [
+            {
+              text: "No contexto do projeto físico de redes (1.1), qual a importância da utilização de simbologias padronizadas?",
+              options: [
+                "Aumentar o custo do projeto, exigindo softwares caros.",
+                "Garantir que a topologia seja compreendida universalmente por profissionais da área.",
+                "Substituir a necessidade de relatórios de implantação.",
+                "Definir a cor dos cabos que serão utilizados na instalação física.",
+              ],
+              correct: 1,
+            },
+            {
+              text: "Sobre os meios de rede wireless (1.2), uma das principais diferenças entre as frequências de 2.4 GHz e 5 GHz é que:",
+              options: [
+                "A frequência de 5 GHz possui maior alcance físico que a de 2.4 GHz.",
+                "A frequência de 2.4 GHz não sofre interferência de micro-ondas.",
+                "A frequência de 5 GHz geralmente oferece maior velocidade, mas com menor alcance.",
+                "Ambas as frequências necessitam de visada direta (sem paredes) para funcionar.",
+              ],
+              correct: 2,
+            },
+            {
+              text: "Na classificação de equipamentos de instalação (1.3), qual alternativa contém apenas equipamentos PASSIVOS de rede?",
+              options: [
+                "Switch, Roteador e Access Point.",
+                "Patch Panel, Rack e Keystone (Tomada de rede).",
+                "Patch Panel, Switch e Cabo UTP.",
+                "Servidor, Rack e Guia de Cabos.",
+              ],
+              correct: 1,
+            },
+            {
+              text: "O conector padrão mais utilizado para terminação de cabos de rede metálicos (par trançado) é o:",
+              options: ["BNC", "RJ-11", "RJ-45", "Conector LC"],
+              correct: 2,
+            },
+            {
+              text: "Em relação aos ativos de rede, qual a função primária de um Roteador?",
+              options: [
+                "Interligar diferentes redes, encaminhando pacotes entre elas na Camada 3.",
+                "Organizar os cabos dentro de um Rack de telecomunicações.",
+                "Testar a continuidade física dos cabos instalados.",
+                "Fornecer energia elétrica ininterrupta para a rede.",
+              ],
+              correct: 0,
+            },
+            {
+              text: "Para o teste e manutenção de redes (1.4), softwares como Zabbix e PRTG são classificados como:",
+              options: [
+                "Certificadores físicos de cabo (Hardware).",
+                "Ferramentas de software para monitoramento de redes (NMS).",
+                "Sistemas operacionais de roteadores.",
+                "Sistemas de prevenção a intrusão (IPS).",
+              ],
+              correct: 1,
+            },
+            {
+              text: "O que a certificação de uma rede de cabeamento estruturado (1.4.3) garante?",
+              options: [
+                "Que a rede nunca sofrerá ataques de hackers.",
+                "Que o software de monitoramento foi instalado corretamente.",
+                "Que o link físico instalado atende aos parâmetros de desempenho das normas vigentes.",
+                "Que a rede wireless está configurada com a senha correta.",
+              ],
+              correct: 2,
+            },
+            {
+              text: "Dentro da documentação técnica (1.5), o 'Relatório de Implantação' (As-Built) serve para:",
+              options: [
+                "Apresentar um orçamento estimativo antes da obra começar.",
+                "Registrar como a rede foi instalada na realidade, facilitando manutenções futuras.",
+                "Garantir a certificação ISO 9001 da empresa instaladora.",
+                "Listar os defeitos de fabricação dos equipamentos.",
+              ],
+              correct: 1,
+            },
+            {
+              text: "Qual das normas abaixo é amplamente reconhecida internacionalmente para diretrizes de cabeamento estruturado comercial (1.6)?",
+              options: [
+                "IEEE 802.11",
+                "TIA/EIA-568",
+                "Norma Regulamentadora 10 (NR-10)",
+                "IPv6",
+              ],
+              correct: 1,
+            },
+            {
+              text: "Um técnico identificou que o sinal Wi-Fi sofre quedas quando o micro-ondas é acionado. Esse é um exemplo clássico de:",
+              options: [
+                "Falha no Patch Panel.",
+                "Interferência eletromagnética (1.2.2).",
+                "Falta de certificação do cabo metálico.",
+                "Erro de simbologia no projeto lógico.",
+              ],
+              correct: 1,
+            },
+          ],
+          state: { answers: Array(10).fill(null), submitted: false },
+        },
+        u2: {
+          questions: [
+            {
+              text: "Qual a diferença fundamental entre um Switch (Camada 2) e um Roteador (Camada 3)?",
+              options: [
+                "Switches usam endereços IP para encaminhar dados; Roteadores usam endereços MAC.",
+                "Switches operam na WAN; Roteadores operam exclusivamente na LAN.",
+                "Switches encaminham quadros baseados em MAC; Roteadores encaminham pacotes baseados em IP.",
+                "Não há diferença técnica, são apenas nomes comerciais diferentes.",
+              ],
+              correct: 2,
+            },
+            {
+              text: "No gerenciamento do Cisco IOS (2.1.4), o arquivo que contém as configurações ativas no momento (rodando na RAM) é chamado de:",
+              options: [
+                "startup-config",
+                "running-config",
+                "IOS.bin",
+                "vlan.dat",
+              ],
+              correct: 1,
+            },
+            {
+              text: "No modelo hierárquico de design de redes (2.2.2), qual camada é tipicamente responsável por conectar os dispositivos finais (PCs, impressoras)?",
+              options: [
+                "Camada de Núcleo (Core)",
+                "Camada de Distribuição",
+                "Camada de Acesso",
+                "Camada Física",
+              ],
+              correct: 2,
+            },
+            {
+              text: "Qual é a finalidade da configuração de portas Tronco (Trunking) utilizando o protocolo 802.1Q (2.3.1)?",
+              options: [
+                "Bloquear portas para evitar loops na rede.",
+                "Fornecer energia elétrica aos telefones IP (PoE).",
+                "Permitir que o tráfego de múltiplas VLANs trafegue através de um único link físico entre switches.",
+                "Traduzir endereços IPs privados para públicos.",
+              ],
+              correct: 2,
+            },
+            {
+              text: "Para permitir que computadores em VLANs diferentes (ex: VLAN 10 e VLAN 20) se comuniquem, o que é necessário configurar (2.4.1)?",
+              options: [
+                "Agregação de Links (EtherChannel).",
+                "Roteamento inter-VLAN, utilizando um roteador ou um switch multicamada (L3).",
+                "Apenas garantir que ambos os PCs estejam no mesmo switch físico.",
+                "Aumentar a largura de banda das portas de acesso.",
+              ],
+              correct: 1,
+            },
+            {
+              text: "Qual protocolo da Camada de Transporte é orientado à conexão, garantindo a entrega confiável dos dados por meio de confirmações (ACKs)?",
+              options: [
+                "UDP (User Datagram Protocol)",
+                "IPv4",
+                "ARP",
+                "TCP (Transmission Control Protocol)",
+              ],
+              correct: 3,
+            },
+            {
+              text: "Qual a função do protocolo ARP (Address Resolution Protocol) em uma rede local?",
+              options: [
+                "Distribuir endereços IP automaticamente para as estações.",
+                "Encontrar a melhor rota métrica até o destino.",
+                "Descobrir o endereço MAC (físico) associado a um determinado endereço IP (lógico).",
+                "Criptografar os dados da rede wireless.",
+              ],
+              correct: 2,
+            },
+            {
+              text: "OSPF, EIGRP e RIP são exemplos de protocolos de:",
+              options: [
+                "Roteamento Dinâmico (determinam a melhor rota).",
+                "Segurança Wireless.",
+                "Prevenção de Loops de Camada 2 (STP).",
+                "Redundância de Gateway (HSRP).",
+              ],
+              correct: 0,
+            },
+            {
+              text: "Para evitar loops de quadros que podem derrubar uma rede local comutável (switches conectados em redundância), utiliza-se o protocolo:",
+              options: ["NAT", "STP (Spanning Tree Protocol)", "DHCP", "BGP"],
+              correct: 1,
+            },
+            {
+              text: "Na configuração de redes wireless seguras (2.6.3), qual combinação representa a melhor prática atual para uma rede corporativa?",
+              options: [
+                "Ocultar o SSID sem usar senha.",
+                "Utilizar criptografia WEP com chave compartilhada.",
+                "Utilizar criptografia WPA2/WPA3 com AES e autenticação 802.1X via servidor RADIUS.",
+                "Deixar a rede aberta, utilizando apenas filtro de MAC Address.",
+              ],
+              correct: 2,
+            },
+          ],
+          state: { answers: Array(10).fill(null), submitted: false },
+        },
+      };
+
+      // ==========================================
+      // QUIZ RENDERING & LOGIC
+      // ==========================================
+
+      function renderQuiz(unit) {
+        const container = document.getElementById(
+          `questions-container-${unit}`,
+        );
+        const data = quizData[unit];
+        container.innerHTML = "";
+
+        data.questions.forEach((q, qIndex) => {
+          const qDiv = document.createElement("div");
+          qDiv.className =
+            "bg-gray-50 rounded-lg p-5 border border-gray-200 mb-4";
+          qDiv.innerHTML = `
+                <h4 class="font-semibold text-gray-800 mb-4 text-[15px] leading-relaxed">
+                    <span class="inline-flex items-center justify-center w-7 h-7 mr-2 text-sm font-bold text-white bg-senai-blue rounded-full shadow-sm">${qIndex + 1}</span>
+                    ${q.text}
+                </h4>
+                <div class="space-y-2 pl-9" id="options-${unit}-${qIndex}">
+                    ${q.options
+                      .map(
+                        (opt, oIndex) => `
+                        <label class="quiz-option flex items-start p-3 border border-gray-300 rounded-md cursor-pointer bg-white hover:bg-gray-100 transition-colors">
+                            <input type="radio" name="q-${unit}-${qIndex}" value="${oIndex}" class="mt-1 mr-3 text-senai-blue focus:ring-senai-blue h-4 w-4 border-gray-300" ${data.state.submitted ? "disabled" : ""}>
+                            <span class="text-sm text-gray-700 leading-snug">${opt}</span>
+                        </label>
+                    `,
+                      )
+                      .join("")}
+                </div>
+                <div id="feedback-${unit}-${qIndex}" class="hidden mt-3 pl-9 text-sm font-medium"></div>
+            `;
+          container.appendChild(qDiv);
+
+          if (!data.state.submitted) {
+            const inputs = qDiv.querySelectorAll(
+              `input[name="q-${unit}-${qIndex}"]`,
+            );
+            const labels = qDiv.querySelectorAll(".quiz-option");
+
+            inputs.forEach((input) => {
+              input.addEventListener("change", () => {
+                data.state.answers[qIndex] = parseInt(input.value);
+                labels.forEach((l) =>
+                  l.classList.remove(
+                    "selected",
+                    "bg-blue-50",
+                    "border-blue-400",
+                  ),
+                );
+                if (input.checked) {
+                  input
+                    .closest("label")
+                    .classList.add("selected", "bg-blue-50", "border-blue-400");
+                }
+              });
+            });
+          }
+        });
+      }
+
+      function evaluateQuiz(unit) {
+        const data = quizData[unit];
+
+        if (data.state.answers.includes(null)) {
+          alert(
+            "Por favor, responda todas as 10 questões antes de verificar o resultado.",
+          );
+          return;
+        }
+
+        data.state.submitted = true;
+        let score = 0;
+
+        data.questions.forEach((q, qIndex) => {
+          const selectedOpt = data.state.answers[qIndex];
+          const isCorrect = selectedOpt === q.correct;
+
+          const labels = document.querySelectorAll(
+            `#options-${unit}-${qIndex} .quiz-option`,
+          );
+          const feedbackDiv = document.getElementById(
+            `feedback-${unit}-${qIndex}`,
+          );
+          const inputs = document.querySelectorAll(
+            `input[name="q-${unit}-${qIndex}"]`,
+          );
+
+          inputs.forEach((input) => (input.disabled = true));
+
+          labels.forEach((label, oIndex) => {
+            label.classList.remove("selected", "bg-blue-50", "border-blue-400");
+            if (oIndex === q.correct) {
+              label.classList.add("correct", "border-green-500");
+              label.classList.remove("hover:bg-gray-100", "cursor-pointer");
+            } else if (oIndex === selectedOpt && !isCorrect) {
+              label.classList.add("incorrect", "border-red-500");
+            }
+            label.classList.add("cursor-default");
+          });
+
+          feedbackDiv.classList.remove("hidden");
+          if (isCorrect) {
+            score++;
+            feedbackDiv.innerHTML =
+              '<i class="fas fa-check text-green-500 mr-2"></i> <span class="text-green-700">Correto!</span>';
+          } else {
+            feedbackDiv.innerHTML =
+              '<i class="fas fa-times text-red-500 mr-2"></i> <span class="text-red-700">Incorreto.</span>';
+          }
+        });
+
+        // UI Updates post-submission
+        document.getElementById(`btn-submit-${unit}`).classList.add("hidden");
+        document.getElementById(`btn-retry-${unit}`).classList.remove("hidden");
+
+        const resultDisplay = document.getElementById(`result-display-${unit}`);
+        resultDisplay.classList.remove("hidden");
+
+        const percentage = (score / data.questions.length) * 100;
+        let resultColor = "bg-red-100 text-red-800 border border-red-200";
+        if (percentage >= 70)
+          resultColor = "bg-green-100 text-green-800 border border-green-200";
+        else if (percentage >= 50)
+          resultColor =
+            "bg-yellow-100 text-yellow-800 border border-yellow-200";
+
+        resultDisplay.className = `text-lg font-bold px-4 py-3 rounded-lg w-full sm:w-auto text-center shadow-sm ${resultColor}`;
+        resultDisplay.innerHTML = `Desempenho: ${score}/10 acertos (${percentage}%)`;
+      }
+
+      function resetQuiz(unit) {
+        quizData[unit].state.submitted = false;
+        quizData[unit].state.answers = Array(10).fill(null);
+
+        document
+          .getElementById(`btn-submit-${unit}`)
+          .classList.remove("hidden");
+        document.getElementById(`btn-retry-${unit}`).classList.add("hidden");
+        document
+          .getElementById(`result-display-${unit}`)
+          .classList.add("hidden");
+
+        renderQuiz(unit);
+      }
+
+      // Event Listeners for Unit 1
+      document
+        .getElementById("btn-submit-u1")
+        .addEventListener("click", () => evaluateQuiz("u1"));
+      document
+        .getElementById("btn-retry-u1")
+        .addEventListener("click", () => resetQuiz("u1"));
+
+      // Event Listeners for Unit 2
+      document
+        .getElementById("btn-submit-u2")
+        .addEventListener("click", () => evaluateQuiz("u2"));
+      document
+        .getElementById("btn-retry-u2")
+        .addEventListener("click", () => resetQuiz("u2"));
+
+      // Initial Render
+      renderQuiz("u1");
+      renderQuiz("u2");
+    </script>
+  </body>
+</html>
